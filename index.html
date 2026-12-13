@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ברונזה חיפויים בע״מ - מעטפת חוץ לבניינים. תכנון, חומר, ביצוע.">
+<meta property="og:title" content="ברונזה חיפויים">
+<meta property="og:description" content="מעטפת חוץ לבניינים. תכנון · חומר · ביצוע">
+<meta property="og:image" content="https://bronz.co.il/img/school.jpg">
+<link rel="icon" href="img/logo-he.png">
+<title>ברונזה חיפויים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Heebo:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#FFFFFF; --sand:#F7F1EA; --sand-deep:#EFE4D8;
+    --ink:#15282B; --ink-soft:#4A5B5E; --ink-faint:#8A9699;
+    --copper:#B8714F; --copper-light:#D29A78; --copper-pale:#F4E4D9;
+    --teal:#143F45; --teal-deep:#0E2F33; --line:#E6DCD2;
+    --display:'Karantina','Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:light}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;direction:rtl;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img,video{display:block;max-width:100%}
+  .card{max-width:520px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 40px rgba(21,40,43,.08)}
+  section{padding:36px 22px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--copper);margin:0 0 8px}
+  h1,h2{font-family:var(--display);font-weight:700;line-height:.95;margin:0;text-wrap:balance;letter-spacing:.01em;color:var(--ink)}
+  h1{font-size:66px}
+  h2{font-size:44px;margin-bottom:12px}
+  p{margin:0 0 12px;max-width:36ch}
+  .lead{font-size:19px}
+  .muted{color:var(--ink-soft)}
+
+  /* top bar + promo video */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 10px}
+  .top img{height:64px;width:auto}
+  .top span{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--copper)}
+  .hero{padding:0;position:relative;background:#000}
+  .hero video{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--teal-deep)}
+  .hero .sound{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);color:var(--ink);border:0;border-radius:999px;padding:9px 14px;font:700 13px var(--body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .hero .sound svg{width:16px;height:16px}
+  .hero .tagline{position:absolute;right:14px;top:12px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#fff;background:rgba(14,47,51,.65);padding:5px 9px;border-radius:999px}
+  .intro{padding:26px 22px 28px;text-align:center}
+  .intro .tag{font-family:var(--display);font-size:28px;color:var(--copper);margin:0 0 4px;line-height:1}
+  .intro h1{margin:6px 0 10px}
+  .promise{display:flex;justify-content:center;align-items:baseline;gap:12px;font-family:var(--display);font-size:32px;color:var(--teal);margin:0 0 22px}
+  .promise i{font-style:normal;color:var(--copper);font-size:22px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 14px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid var(--copper);transition:background .15s}
+  .btn.primary{background:var(--copper);color:#fff}
+  .btn.primary:hover{background:var(--copper-light)}
+  .btn.ghost{color:var(--copper)}
+  .btn.ghost:hover{background:var(--copper-pale)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn:focus-visible,.sound:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+  .numbers{display:grid;grid-template-columns:repeat(3,1fr);background:var(--teal);color:#fff;padding:22px 22px}
+  .numbers div{font-family:var(--display);font-size:54px;line-height:1;color:var(--copper-light);text-align:center}
+  .numbers small{display:block;font-family:var(--body);font-size:12px;color:rgba(255,255,255,.75);margin-top:6px;letter-spacing:.06em}
+
+  /* photo grids */
+  .strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:6px -22px 0;padding:0 22px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip img{flex:0 0 78%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;border-radius:6px}
+  .mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px -22px 0}
+  .mosaic img{width:100%;aspect-ratio:1;object-fit:cover}
+  .mosaic img.wide{grid-column:span 2;aspect-ratio:2/1}
+  .full{margin:0 -22px}
+  .full img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 -22px}
+  .duo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+  .project{padding:30px 22px 26px}
+  .project+.project{border-top:1px solid var(--line)}
+  .project h3{font-family:var(--display);font-size:36px;font-weight:700;line-height:1;margin:0 0 2px}
+  .project .meta{font-size:13px;color:var(--ink-faint);margin:0 0 14px}
+  .project .meta b{color:var(--copper);font-weight:700}
+  .video{position:relative;display:block;margin:0 -22px;aspect-ratio:16/9;overflow:hidden;background:#000}
+  .video img{width:100%;height:100%;object-fit:cover}
+  .video .play{position:absolute;inset:0;display:grid;place-items:center}
+  .video .play span{width:72px;height:72px;border-radius:50%;background:var(--copper);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .video .play svg{width:28px;height:28px;margin-inline-start:4px;fill:#fff}
+  .video .label{position:absolute;right:16px;bottom:12px;color:#fff;font-size:13px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+
+  /* field strip */
+  .field{background:var(--teal);color:#fff;padding:30px 22px 26px}
+  .field .eyebrow{color:var(--copper-light)}
+  .field h2{color:#fff}
+  .field p{color:rgba(255,255,255,.78)}
+  .field .mosaic img{border-radius:4px}
+
+  .process{background:var(--sand)}
+  .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0 18px}
+  .chain div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 6px;text-align:center;font-family:var(--display);font-size:24px;line-height:1;color:var(--teal)}
+  .chain div small{display:block;font-family:var(--body);font-size:11px;color:var(--ink-faint);margin-top:6px;letter-spacing:.04em}
+  .chain div b{display:block;font-family:var(--body);font-size:11px;color:var(--copper);margin-bottom:6px;letter-spacing:.1em}
+
+  .swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
+  .swatch{position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:var(--sand-deep)}
+  .swatch img{width:100%;height:100%;object-fit:cover}
+  .swatch span{position:absolute;right:10px;bottom:10px;left:10px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:700;font-size:14px;padding:7px 10px;border-radius:6px}
+  .swatch span small{display:block;font-weight:400;font-size:11px;color:var(--ink-faint)}
+  .swatch.text{background:var(--teal);display:grid;place-items:center;text-align:center;color:#fff;padding:14px}
+  .swatch.text b{font-family:var(--display);font-size:30px;line-height:1;color:var(--copper-light)}
+  .swatch.text em{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.75);margin-top:6px}
+
+  /* letters */
+  .letters{background:var(--sand);padding:36px 22px}
+  .letter{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;margin-top:14px;position:relative}
+  .letter .proj{font-family:var(--display);font-size:28px;line-height:1;margin:0 0 2px}
+  .letter .from{font-size:13px;color:var(--ink-faint);margin:0 0 12px}
+  .letter q{quotes:none;display:block;font-size:16.5px;line-height:1.55;color:var(--ink);margin:0 0 12px}
+  .letter q::before{content:'';display:block;width:34px;height:3px;background:var(--copper);margin-bottom:10px}
+  .letter .sig{font-size:13px;color:var(--ink-soft);margin:0}
+  .letter .sig b{color:var(--ink)}
+  .letter a.doc{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700;color:var(--copper);text-decoration:none}
+  .letter a.doc svg{width:15px;height:15px}
+  .letter .stamp{position:absolute;top:14px;left:14px;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--copper);border:1.5px solid var(--copper);border-radius:4px;padding:3px 6px;transform:rotate(-6deg)}
+  .group{margin:16px -22px 0}
+  .group img{width:100%;height:auto}
+  .group figcaption{padding:8px 22px 0;font-size:13px;color:var(--ink-faint)}
+  .team .ph{width:100%;aspect-ratio:1;border-radius:8px;background:var(--sand-deep);display:grid;place-items:center;font-family:var(--display);font-size:44px;color:var(--copper)}
+
+  /* people */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .team figure{margin:0}
+  .team img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+  .team figcaption{margin-top:8px;font-size:14px;font-weight:700;line-height:1.3}
+  .team figcaption small{display:block;font-weight:400;color:var(--ink-faint);font-size:12px}
+  blockquote{margin:22px 0 0;padding:18px;background:var(--paper);border-radius:8px;font-size:18px;line-height:1.5}
+  blockquote footer{font-size:13px;color:var(--ink-faint);margin-top:8px}
+  .values{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 10px;font-family:var(--display);font-size:28px;color:var(--teal)}
+  .values span+span::before{content:'·';color:var(--copper);margin-left:16px}
+
+  .contact{background:var(--teal);color:#fff;padding:40px 22px 30px}
+  .contact .eyebrow{color:var(--copper-light)}
+  .contact h2{color:#fff;margin-bottom:4px}
+  .contact .who{font-size:15px;color:rgba(255,255,255,.75);margin:0 0 20px}
+  .rows{display:grid;gap:10px;margin-bottom:24px}
+  .row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.25);border-radius:8px;text-decoration:none;font-size:17px;font-weight:500}
+  .row.primary{background:var(--copper);border-color:var(--copper)}
+  .row svg{width:20px;height:20px;flex:none;color:var(--copper-light)}
+  .row.primary svg{color:#fff}
+  .row .ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid rgba(255,255,255,.2);padding-top:16px;font-size:12px;color:rgba(255,255,255,.6)}
+  .foot img{height:24px;width:auto;opacity:.9}
+
+  @media (max-width:380px){h1{font-size:56px}.promise{font-size:28px}.team{gap:6px}}
+</style>
+</head>
+<body>
+
+<main class="card">
+
+  <div class="top">
+    <img src="img/logo-he.png" alt="ברונזה חיפויים בע״מ" width="455" height="585">
+    <span>מעטפת חוץ לבניינים</span>
+  </div>
+
+  <section class="hero">
+    <video id="promo" autoplay muted loop playsinline poster="img/s_green1.jpg" src="img/promo.mp4"></video>
+    <span class="tagline">סרטון תדמית · 2:29</span>
+    <button class="sound" id="soundBtn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+      <span>להפעיל סאונד</span>
+    </button>
+  </section>
+
+  <div class="intro">
+    <p class="tag">אתם בפנים, אנחנו בחזית!</p>
+    <h1>מעטפת חוץ לבניינים</h1>
+    <div class="promise"><span>תכנון</span><i>·</i><span>חומר</span><i>·</i><span>ביצוע</span></div>
+    <div class="actions">
+      <a class="btn primary" href="tel:0507817615">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg>
+        להתקשר לאליאור
+      </a>
+      <a class="btn ghost" href="https://wa.me/972507817615">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+        וואטסאפ
+      </a>
+    </div>
+  </div>
+
+  <div class="numbers">
+    <div>11<small>פרויקטים</small></div>
+    <div>3<small>שנים</small></div>
+    <div>5<small>סוגי חומר</small></div>
+  </div>
+
+  <section class="project">
+    <p class="eyebrow">פרויקטים נבחרים</p>
+    <h3>בית ספר, גני בן שמן</h3>
+    <p class="meta"><b>פייבר צמנט</b> · תכנון, חומר וביצוע: ברונזה</p>
+    <a class="video" href="https://youtu.be/z3lBhCoy5RQ" aria-label="לצפייה בסרטון הפרויקט ביוטיוב">
+      <img src="img/school.jpg" alt="בית ספר בגני בן שמן עם חיפוי לוחות פייבר צמנט לבן, צילום רחפן" width="1080" height="607">
+      <span class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="label">סרטון רחפן · דקה וחצי</span>
+    </a>
+  </section>
+
+  <section class="project">
+    <h3>מוסד חינוך, לוחות UHPC</h3>
+    <p class="meta"><b>2,800 מ״ר לוחות בטון UHPC</b> · יבוא מספרד</p>
+    <div class="full"><img src="img/s_green2.jpg" alt="מבנה חינוך עם חיפוי לוחות בטון בגוני ירוק, עגורנים ברקע"></div>
+    <div class="duo" style="margin-top:6px">
+      <img src="img/s_green1.jpg" alt="חזית הלוחות הירוקים מול המגרש">
+      <img src="img/s_play.jpg" alt="החצר והחזית הצבעונית">
+    </div>
+  </section>
+
+  <section class="project">
+    <h3>מבנה ציבור, לוחות GRC</h3>
+    <p class="meta"><b>1,700 מ״ר לוחות GRC</b> · חזית לבנה נקייה</p>
+    <div class="full"><img src="img/s_grc2.jpg" alt="מבנה ציבור לבן עם חיפוי לוחות GRC, צילום רחפן"></div>
+    <div class="duo" style="margin-top:6px">
+      <img src="img/s_grc1.jpg" alt="הדמיה של המבנה">
+      <img src="img/s_crane.jpg" alt="לוחות מוכנים להתקנה באתר">
+    </div>
+  </section>
+
+  <section class="project">
+    <h3>בניין מגורים, ארנונה, ירושלים</h3>
+    <p class="meta"><b>חיפוי חוץ מלא</b> · מרפסות, עמודים וממדים</p>
+    <div class="full"><img src="img/p1.jpg" alt="בניין מגורים עם חיפוי אבן בהיר ומרפסות, צילום רחפן"></div>
+    <div class="mosaic">
+      <img src="img/j1.jpg" alt="עמוד מרפסות עגולות">
+      <img src="img/j5.jpg" alt="מרפסות גג עם מעקה זכוכית">
+      <img src="img/j7.jpg" alt="חזית אלכסונית">
+      <img class="wide" src="img/j4.jpg" alt="הבניין על רקע הפארק">
+      <img src="img/p3.jpg" alt="פינת בניין">
+    </div>
+    <div class="strip">
+      <img src="img/j2.jpg" alt="הבניין על רקע העיר">
+      <img src="img/j3.jpg" alt="הבניין על רקע הגבעה">
+      <img src="img/j6.jpg" alt="מרפסות עליונות">
+      <img src="img/p2.jpg" alt="חזית עם מרפסות זכוכית">
+      <img src="img/j8.jpg" alt="מבט מהרחוב">
+    </div>
+  </section>
+
+  <section class="project">
+    <h3>מתנ״ס, ארנונה, ירושלים</h3>
+    <p class="meta"><b>מבנה ציבור</b> · חיפוי אבן ולוחות כהים</p>
+    <div class="full"><img src="img/m1.jpg" alt="מבנה המתנס מלמעלה, חיפוי אבן בהיר"></div>
+    <div class="mosaic">
+      <img class="wide" src="img/k1.jpg" alt="כניסה עם לוחות כהים">
+      <img src="img/k2.jpg" alt="חלון ומסגרת כהה">
+      <img src="img/m2.jpg" alt="החצר והחזית">
+      <img src="img/k3.jpg" alt="חזית צדדית">
+      <img src="img/k4.jpg" alt="כניסת זכוכית">
+    </div>
+  </section>
+
+  <section class="project">
+    <h3>בתים פרטיים, אלון מורה</h3>
+    <p class="meta"><b>לוחות דמוי עץ</b> · מגורים צמודי קרקע</p>
+    <div class="full"><img src="img/v1.jpg" alt="שני בתים פרטיים עם חיפוי לוחות דמוי עץ"></div>
+    <div class="mosaic">
+      <img src="img/l2.jpg" alt="לוח דמוי עץ, תקריב">
+      <img src="img/l3.jpg" alt="כניסה עם חיפוי עץ">
+      <img src="img/l5.jpg" alt="מדרגות בין הבתים">
+      <img class="wide" src="img/l1.jpg" alt="השכונה מלמעלה">
+      <img src="img/l4.jpg" alt="חזית בית">
+    </div>
+    <div class="strip">
+      <img src="img/v2.jpg" alt="השכונה על רקע ההרים">
+      <img src="img/v3.jpg" alt="חזית עם מרפסת זכוכית">
+    </div>
+  </section>
+
+  <section class="field">
+    <p class="eyebrow">מהמפעל ועד הקומה העליונה</p>
+    <h2>ככה זה נראה בשטח</h2>
+    <p>לוח גדול הוא לא סיפור פשוט. הוא יוצא מהמפעל, עולה במנוף, ונתפס על החזית בגובה. בענף שלנו יש תאונות, ולכן יש אצלנו כלל אחד שלא מתווכחים עליו: אף אחד לא נפגע באתר. הקבלן רוצה לדעת שאף עובד לא נפצע אצלו. גם אנחנו.</p>
+    <div class="mosaic">
+      <img class="wide" src="img/s_factory.jpg" alt="קו ייצור של לוחות במפעל">
+      <img src="img/s_panels.jpg" alt="לוחות ארוזים באתר">
+      <img src="img/s_workers.jpg" alt="צוות מתקין לוח על החזית">
+      <img src="img/s_lift.jpg" alt="במת הרמה בעבודה">
+      <img src="img/s_survey.jpg" alt="מדידה באתר עם אפודים זוהרים">
+      <img src="img/s_towers.jpg" alt="אתר בנייה עם עגורנים">
+      <img class="wide" src="img/s_bim.jpg" alt="תכנון חזית בתוכנה">
+    </div>
+  </section>
+
+  <section class="letters">
+    <p class="eyebrow">מה כתבו לנו אחרי המסירה</p>
+    <h2>שני פרויקטים, שני מכתבים</h2>
+    <p class="muted">לא ביקשנו. פשוט הגיעו למייל אחרי שהעבודה נגמרה.</p>
+
+    <div class="letter">
+      <span class="stamp">מכתב מקורי</span>
+      <p class="proj">חניון אוטובוסים, ראשון לציון</p>
+      <p class="from">התקנת תקרות · הלקוח: נוי שטרן פרויקטים</p>
+      <q>התקנת התקרות בוצעה בצורה מושלמת, תוך הקפדה יתרה על כל ההוראות וההנחיות. בענף שלנו, שיתוף פעולה כזה, המשלב קשב רב, ירידה לפרטים, איכות ביצוע בלתי מתפשרת ועמידה בלוחות הזמנים, אינו מובן מאליו כלל.</q>
+      <p class="sig"><b>איציק</b>, נוי שטרן פרויקטים בע״מ · יולי 2026</p>
+      <a class="doc" href="docs/recommendation-neu-stern.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>לקריאת המכתב המלא</a>
+    </div>
+
+    <div class="letter">
+      <span class="stamp">פיקוח עליון</span>
+      <p class="proj">הפקולטה לרפואה, אוניברסיטת רייכמן</p>
+      <p class="from">חזית חמישית, לוברים · דוח קונסטרוקטור אחרי פיקוח עליון</p>
+      <q>אני מבקש לציין לטובה את ההשתדלות והאכפתיות של איתן, את המקצועיות שלו ואת היצירתיות שלו להציע פתרונות לבעיות חיזוק ותפיסה לא פשוטות. האלמנטים שבדקתי מחוברים ויציבים.</q>
+      <p class="sig"><b>רפי בט</b>, מהנדס קונסטרוקציה · נובמבר 2025</p>
+      <a class="doc" href="docs/recommendation-medical-faculty.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>לקריאת הדוח המלא</a>
+    </div>
+  </section>
+
+  <section class="process">
+    <p class="eyebrow">למה ברונזה</p>
+    <h2>חברה אחת, מהתוכנית ועד הלוח האחרון על הקיר</h2>
+    <p class="lead">כשקונים ריצוף לבית, הולכים לחנות, קונים קרמיקה, ואז מתחילים לחפש רצף. בחיפוי חוץ זה בדרך כלל אותו סיפור: ספק אחד מביא לוחות, קבלן אחר מתקין, וכשיש בעיה כל אחד מצביע על השני.</p>
+    <div class="chain">
+      <div><b>1</b>תכנון<small>עם האדריכל</small></div>
+      <div><b>2</b>חומר<small>רכישה ויבוא</small></div>
+      <div><b>3</b>עיבוד<small>במפעל או בשטח</small></div>
+      <div><b>4</b>התקנה<small>על המבנה</small></div>
+    </div>
+    <p class="muted">אצלנו זה לא עובד ככה. אנחנו מתכננים עם האדריכל, קונים את החומר, מעבדים אותו במפעל או באתר, ומתקינים בעצמנו. יש מי לדבר איתו מההתחלה ועד הסוף. ובסוף הפרויקט מקבלים גם חוברת מסודרת: מה נעשה, איך, ועם איזה חומר.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">חומרים</p>
+    <h2>החומר שמתאים לפרויקט, לא החומר שנוח לנו למכור</h2>
+    <p class="muted">HPL, פייבר צמנט, אלומיניום, גרניט פורצלן, בטון אדריכלי. לכל אחד יש כמה יצרנים, כמה רמות, ויתרונות וחסרונות. יש תוכנית מהאדריכל? נעבוד לפיה. התקציב לא סוגר עם התוכנית? נגיד את זה בקול, ונציע פתרון שכן סוגר.</p>
+    <div class="swatches">
+      <div class="swatch"><img src="img/sw_fiber.jpg" alt=""><span>פייבר צמנט<small>גני בן שמן</small></span></div>
+      <div class="swatch"><img src="img/sw_stone.jpg" alt=""><span>אבן ולוחות גדולים<small>ארנונה, ירושלים</small></span></div>
+      <div class="swatch"><img src="img/sw_wood.jpg" alt=""><span>לוחות דמוי עץ<small>אלון מורה</small></span></div>
+      <div class="swatch"><img src="img/s_green3.jpg" alt=""><span>בטון UHPC<small>יבוא מספרד</small></span></div>
+      <div class="swatch"><img src="img/sw_alu.jpg" alt=""><span>לוחות כהים<small>מתנ״ס ארנונה</small></span></div>
+      <div class="swatch text"><div><b>HPL · גרניט פורצלן · אלומיניום · GRC</b><em>וגם לוחות שדורשים מנוף. זה המגרש שלנו.</em></div></div>
+    </div>
+  </section>
+
+  <section style="background:var(--sand)">
+    <p class="eyebrow">מי אנחנו</p>
+    <h2>האחים חוברה</h2>
+    <p class="muted">אליאור מנהל את החברה ואת העבודה מול האדריכלים. איתן מהנדס בניין, והוא זה שתפגשו באתר. אלעד, האח השלישי, אדריכל, ונכנס כשצריך תוכניות.</p>
+    <figure class="group"><img src="img/brothers.jpg" alt="שלושת האחים חוברה" width="1200" height="900"><figcaption>מימין לשמאל: איתן, אליאור, אלעד</figcaption></figure>
+    <blockquote>מי שחותם איתנו, אנחנו נאמנים לאינטרס שלו. לא לאינטרסים שמסביב.<footer>אליאור חוברה</footer></blockquote>
+    <div class="values"><span>אחריות</span><span>מקצועיות</span><span>נאמנות</span><span>בטיחות</span></div>
+    <p class="muted">ארבע מילים שאנחנו לא תולים על הקיר אלא עובדים לפיהן. בטיחות כתובה אחרונה, אבל היא זו שמחליטה אם עובדים היום או לא.</p>
+  </section>
+
+  <section class="contact">
+    <p class="eyebrow">דברו איתנו</p>
+    <h2>יש לכם תוכניות? שלחו, ונחזור עם הצעה</h2>
+    <p class="who">ברונזה חיפויים בע״מ · מהשומרון, עובדים בכל מרכז הארץ</p>
+    <div class="rows">
+      <a class="row primary" href="tel:0507817615"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg><span>אליאור חוברה</span><span class="ltr" style="margin-inline-start:auto">050-781-7615</span></a>
+      <a class="row" href="tel:0539744020"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg><span>איתן חוברה</span><span class="ltr" style="margin-inline-start:auto">053-974-4020</span></a>
+      <a class="row" href="https://wa.me/972507817615"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>וואטסאפ</span></a>
+      <a class="row" href="mailto:elior@bronz.co.il"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg><span class="ltr">elior@bronz.co.il</span></a>
+      <a class="row" href="https://www.instagram.com/b.bronze.ltd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>אינסטגרם</span><span class="ltr" style="margin-inline-start:auto;font-size:14px;opacity:.75">@b.bronze.ltd</span></a>
+      <a class="row" href="https://www.tiktok.com/@b.bronze.ltd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.7 5.7 0 1 0 4.9 5.6V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg><span>טיקטוק</span><span class="ltr" style="margin-inline-start:auto;font-size:14px;opacity:.75">@b.bronze.ltd</span></a>
+      <a class="row" href="https://www.facebook.com/profile.php?id=61557251679303"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg><span>פייסבוק</span><span class="ltr" style="margin-inline-start:auto;font-size:14px;opacity:.75">B-ברונזה</span></a>
+      <a class="row" href="https://youtu.be/z3lBhCoy5RQ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg><span>סרטון הפרויקט בגני בן שמן</span></a>
+    </div>
+    <div class="foot">
+      <span>ברונזה חיפויים בע״מ</span>
+      <img src="img/logo.png" alt="Bronze Projects Ltd" width="1028" height="321">
+    </div>
+  </section>
+
+</main>
+
+<script>
+  (function(){
+    var v=document.getElementById('promo'), b=document.getElementById('soundBtn');
+    if(!v||!b) return;
+    b.addEventListener('click',function(){
+      v.muted=!v.muted;
+      if(!v.muted && v.paused){ v.play(); }
+      b.setAttribute('aria-pressed', String(!v.muted));
+      b.querySelector('span').textContent = v.muted ? 'להפעיל סאונד' : 'להשתיק';
+    });
+  })();
+</script>
+
+</body>
+</html>
