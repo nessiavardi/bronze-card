@@ -149,6 +149,119 @@
   .foot img{height:24px;width:auto;opacity:.9}
 
   @media (max-width:380px){h1{font-size:56px}.promise{font-size:28px}.team{gap:6px}}
+
+  /* ===== motion ===== */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .mosaic img,.duo img,.swatch,.strip img{opacity:0;transform:scale(.94) translateY(10px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .in .mosaic img,.in .duo img,.in .swatch,.in .strip img{opacity:1;transform:none}
+  .in .mosaic img:nth-child(2),.in .duo img:nth-child(2),.in .swatch:nth-child(2){transition-delay:.08s}
+  .in .mosaic img:nth-child(3),.in .swatch:nth-child(3){transition-delay:.16s}
+  .in .mosaic img:nth-child(4),.in .swatch:nth-child(4){transition-delay:.24s}
+  .in .mosaic img:nth-child(5),.in .swatch:nth-child(5){transition-delay:.32s}
+  .in .mosaic img:nth-child(6),.in .swatch:nth-child(6){transition-delay:.4s}
+  .in .mosaic img:nth-child(7){transition-delay:.48s}
+  .full{overflow:hidden}
+  .full img{transform:scale(1.08);transition:transform 9s linear}
+  .in .full img{transform:scale(1)}
+  .chain div{opacity:0;transform:translateX(16px)}
+  .in .chain div{animation:step .5s cubic-bezier(.2,.7,.2,1) forwards}
+  .in .chain div:nth-child(2){animation-delay:.18s}
+  .in .chain div:nth-child(3){animation-delay:.36s}
+  .in .chain div:nth-child(4){animation-delay:.54s}
+  @keyframes step{to{opacity:1;transform:none}}
+  .letter{opacity:0;transform:translateY(26px) rotate(-1.2deg)}
+  .in .letter{animation:land .75s cubic-bezier(.2,.8,.2,1) forwards}
+  .in .letter+.letter{animation-delay:.25s}
+  @keyframes land{60%{transform:translateY(-4px) rotate(.4deg)}to{opacity:1;transform:none}}
+  .letter .stamp{opacity:0;transform:rotate(-6deg) scale(1.6)}
+  .in .letter .stamp{animation:stamp .4s .7s cubic-bezier(.2,.9,.3,1.4) forwards}
+  .in .letter+.letter .stamp{animation-delay:.95s}
+  @keyframes stamp{to{opacity:1;transform:rotate(-6deg) scale(1)}}
+  .intro .tag,.intro h1,.intro .promise,.intro .actions{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .intro h1{animation-delay:.12s}.intro .promise{animation-delay:.24s}.intro .actions{animation-delay:.36s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .btn.primary{position:relative;overflow:hidden}
+  .btn.primary::after{content:'';position:absolute;inset:-2px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s 1.5s ease-in-out infinite}
+  @keyframes shine{15%{transform:translateX(120%)}100%{transform:translateX(120%)}}
+  .mosaic img,.duo img,.full img,.strip img{cursor:zoom-in}
+  .marquee{overflow:hidden;background:var(--teal-deep);padding:10px 0}
+  .marquee .track{display:flex;gap:8px;width:max-content;animation:scroll 48s linear infinite}
+  .marquee img{height:96px;width:auto;border-radius:4px;flex:none}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes scroll{to{transform:translateX(50%)}}
+  .lb{position:fixed;inset:0;background:rgba(14,47,51,.96);display:grid;place-items:center;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+  .lb.open{opacity:1;pointer-events:auto}
+  .lb img{max-width:96vw;max-height:88vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .25s}
+  .lb.open img{transform:none}
+  .lb button{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){
+    .rv,.mosaic img,.duo img,.swatch,.strip img,.chain div,.letter,.letter .stamp,.intro *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+    .full img{transform:none;transition:none}.marquee .track{animation:none}.btn.primary::after{display:none}
+  }
+
+  /* ===== desktop ===== */
+  @media (min-width:900px){
+    body{font-size:18px}
+    .card{max-width:1200px;display:grid;grid-template-columns:1.35fr 1fr;box-shadow:0 0 60px rgba(21,40,43,.1)}
+    .card>*{grid-column:1/-1}
+    .top{padding:22px 48px 14px}
+    .top img{height:84px}
+    .top span{font-size:14px}
+    .hero{grid-column:1}
+    .hero video{aspect-ratio:auto;height:100%;min-height:420px}
+    .intro{grid-column:2;align-self:center;text-align:right;padding:40px 44px}
+    .intro .tag{font-size:34px}
+    .intro h1{font-size:84px}
+    .intro .promise{justify-content:flex-start;font-size:38px}
+    .intro .actions{max-width:460px}
+    .numbers{padding:34px 48px}
+    .numbers div{font-size:74px}
+    .numbers small{font-size:14px}
+    h2{font-size:58px}
+    p{max-width:44ch}
+    section{padding:56px 48px}
+    .project{padding:56px 48px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start}
+    .project .phead{position:sticky;top:32px}
+    .project h3{font-size:48px;margin-bottom:8px}
+    .project .meta{font-size:15px;line-height:1.5}
+    .full,.mosaic,.strip,.video,.duo{margin-left:0;margin-right:0}
+    .full img{aspect-ratio:16/9;border-radius:8px}
+    .video{border-radius:8px}
+    .mosaic{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;grid-auto-flow:dense}
+    .mosaic img{border-radius:6px}
+    .strip{gap:8px;padding:0 0 8px;margin-top:8px}
+    .strip img{flex-basis:32%}
+    .duo{gap:8px;margin-top:8px}
+    .duo img{border-radius:6px}
+    .marquee{padding:14px 0}
+    .marquee img{height:150px}
+    .field{padding:56px 48px}
+    .field .mosaic{grid-template-columns:repeat(6,1fr)}
+    .field p{max-width:60ch}
+    .process{display:grid;grid-template-columns:1fr 1.1fr;gap:0 48px;align-items:center}
+    .process>*{grid-column:1}
+    .process .chain{grid-column:2;grid-row:1/span 4;margin:0;gap:10px}
+    .process .chain div{padding:26px 10px;font-size:30px}
+    .process .chain div small{font-size:13px}
+    .swatches{grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+    .swatch span{font-size:16px}
+    .letters{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;padding:56px 48px}
+    .letters>:not(.letter){grid-column:1/-1}
+    .letters .letter{margin-top:0;padding:26px 26px 20px}
+    .letters .letter q{font-size:18px}
+    .team-sec{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;align-items:start}
+    .team-sec>*{grid-column:1}
+    .team-sec .group{grid-column:2;grid-row:1/span 6;margin:0;align-self:center}
+    .team-sec .group img{border-radius:10px}
+    .team-sec .group figcaption{padding:10px 0 0}
+    .team-sec blockquote{font-size:20px}
+    .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:12px 48px;padding:56px 48px 36px;align-items:start}
+    .contact>*{grid-column:1}
+    .contact .rows{grid-column:2;grid-row:1/span 3;grid-template-columns:1fr 1fr;margin:0}
+    .contact .foot{grid-column:1/-1;margin-top:20px}
+    .lb img{max-width:90vw;max-height:90vh}
+  }
 </style>
 </head>
 <body>
@@ -192,40 +305,40 @@
   </div>
 
   <section class="project rv">
-    <p class="eyebrow">פרויקטים נבחרים</p>
+    <div class="phead"><p class="eyebrow">פרויקטים נבחרים</p>
     <h3>בית ספר, גני בן שמן</h3>
-    <p class="meta"><b>פייבר צמנט</b> · תכנון, חומר וביצוע: ברונזה</p>
-    <a class="video" href="https://youtu.be/z3lBhCoy5RQ" aria-label="לצפייה בסרטון הפרויקט ביוטיוב">
+    <p class="meta"><b>פייבר צמנט</b> · תכנון, חומר וביצוע: ברונזה</p></div>
+    <div class="pmedia"><a class="video" href="https://youtu.be/z3lBhCoy5RQ" aria-label="לצפייה בסרטון הפרויקט ביוטיוב">
       <img src="img/school.jpg" alt="בית ספר בגני בן שמן עם חיפוי לוחות פייבר צמנט לבן, צילום רחפן" width="1080" height="607">
       <span class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
       <span class="label">סרטון רחפן · דקה וחצי</span>
-    </a>
+    </a></div>
   </section>
 
   <section class="project rv">
-    <h3>מוסד חינוך, לוחות UHPC</h3>
-    <p class="meta"><b>2,800 מ״ר לוחות בטון UHPC</b> · יבוא מספרד</p>
-    <div class="full"><img src="img/s_green2.jpg" alt="מבנה חינוך עם חיפוי לוחות בטון בגוני ירוק, עגורנים ברקע"></div>
+    <div class="phead"><h3>מוסד חינוך, לוחות UHPC</h3>
+    <p class="meta"><b>2,800 מ״ר לוחות בטון UHPC</b> · יבוא מספרד</p></div>
+    <div class="pmedia"><div class="full"><img src="img/s_green2.jpg" alt="מבנה חינוך עם חיפוי לוחות בטון בגוני ירוק, עגורנים ברקע"></div>
     <div class="duo" style="margin-top:6px">
       <img src="img/s_green1.jpg" alt="חזית הלוחות הירוקים מול המגרש">
       <img src="img/s_play.jpg" alt="החצר והחזית הצבעונית">
-    </div>
+    </div></div>
   </section>
 
   <section class="project rv">
-    <h3>מבנה ציבור, לוחות GRC</h3>
-    <p class="meta"><b>1,700 מ״ר לוחות GRC</b> · חזית לבנה נקייה</p>
-    <div class="full"><img src="img/s_grc2.jpg" alt="מבנה ציבור לבן עם חיפוי לוחות GRC, צילום רחפן"></div>
+    <div class="phead"><h3>מבנה ציבור, לוחות GRC</h3>
+    <p class="meta"><b>1,700 מ״ר לוחות GRC</b> · חזית לבנה נקייה</p></div>
+    <div class="pmedia"><div class="full"><img src="img/s_grc2.jpg" alt="מבנה ציבור לבן עם חיפוי לוחות GRC, צילום רחפן"></div>
     <div class="duo" style="margin-top:6px">
       <img src="img/s_grc1.jpg" alt="הדמיה של המבנה">
       <img src="img/s_crane.jpg" alt="לוחות מוכנים להתקנה באתר">
-    </div>
+    </div></div>
   </section>
 
   <section class="project rv">
-    <h3>בניין מגורים, ארנונה, ירושלים</h3>
-    <p class="meta"><b>חיפוי חוץ מלא</b> · מרפסות, עמודים וממדים</p>
-    <div class="full"><img src="img/p1.jpg" alt="בניין מגורים עם חיפוי אבן בהיר ומרפסות, צילום רחפן"></div>
+    <div class="phead"><h3>בניין מגורים, ארנונה, ירושלים</h3>
+    <p class="meta"><b>חיפוי חוץ מלא</b> · מרפסות, עמודים וממדים</p></div>
+    <div class="pmedia"><div class="full"><img src="img/p1.jpg" alt="בניין מגורים עם חיפוי אבן בהיר ומרפסות, צילום רחפן"></div>
     <div class="mosaic">
       <img src="img/j1.jpg" alt="עמוד מרפסות עגולות">
       <img src="img/j5.jpg" alt="מרפסות גג עם מעקה זכוכית">
@@ -239,26 +352,26 @@
       <img src="img/j6.jpg" alt="מרפסות עליונות">
       <img src="img/p2.jpg" alt="חזית עם מרפסות זכוכית">
       <img src="img/j8.jpg" alt="מבט מהרחוב">
-    </div>
+    </div></div>
   </section>
 
   <section class="project rv">
-    <h3>מתנ״ס, ארנונה, ירושלים</h3>
-    <p class="meta"><b>מבנה ציבור</b> · חיפוי אבן ולוחות כהים</p>
-    <div class="full"><img src="img/m1.jpg" alt="מבנה המתנס מלמעלה, חיפוי אבן בהיר"></div>
+    <div class="phead"><h3>מתנ״ס, ארנונה, ירושלים</h3>
+    <p class="meta"><b>מבנה ציבור</b> · חיפוי אבן ולוחות כהים</p></div>
+    <div class="pmedia"><div class="full"><img src="img/m1.jpg" alt="מבנה המתנס מלמעלה, חיפוי אבן בהיר"></div>
     <div class="mosaic">
       <img class="wide" src="img/k1.jpg" alt="כניסה עם לוחות כהים">
       <img src="img/k2.jpg" alt="חלון ומסגרת כהה">
       <img src="img/m2.jpg" alt="החצר והחזית">
       <img src="img/k3.jpg" alt="חזית צדדית">
       <img src="img/k4.jpg" alt="כניסת זכוכית">
-    </div>
+    </div></div>
   </section>
 
   <section class="project rv">
-    <h3>בתים פרטיים, אלון מורה</h3>
-    <p class="meta"><b>לוחות דמוי עץ</b> · מגורים צמודי קרקע</p>
-    <div class="full"><img src="img/v1.jpg" alt="שני בתים פרטיים עם חיפוי לוחות דמוי עץ"></div>
+    <div class="phead"><h3>בתים פרטיים, אלון מורה</h3>
+    <p class="meta"><b>לוחות דמוי עץ</b> · מגורים צמודי קרקע</p></div>
+    <div class="pmedia"><div class="full"><img src="img/v1.jpg" alt="שני בתים פרטיים עם חיפוי לוחות דמוי עץ"></div>
     <div class="mosaic">
       <img src="img/l2.jpg" alt="לוח דמוי עץ, תקריב">
       <img src="img/l3.jpg" alt="כניסה עם חיפוי עץ">
@@ -269,7 +382,7 @@
     <div class="strip">
       <img src="img/v2.jpg" alt="השכונה על רקע ההרים">
       <img src="img/v3.jpg" alt="חזית עם מרפסת זכוכית">
-    </div>
+    </div></div>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="track"><img src="img/j3.jpg" alt=""><img src="img/s_green2.jpg" alt=""><img src="img/v1.jpg" alt=""><img src="img/m1.jpg" alt=""><img src="img/s_grc2.jpg" alt=""><img src="img/school.jpg" alt=""><img src="img/l3.jpg" alt=""><img src="img/k1.jpg" alt=""><img src="img/j5.jpg" alt=""><img src="img/s_workers.jpg" alt=""><img src="img/p1.jpg" alt=""><img src="img/l1.jpg" alt=""><img src="img/j3.jpg" alt=""><img src="img/s_green2.jpg" alt=""><img src="img/v1.jpg" alt=""><img src="img/m1.jpg" alt=""><img src="img/s_grc2.jpg" alt=""><img src="img/school.jpg" alt=""><img src="img/l3.jpg" alt=""><img src="img/k1.jpg" alt=""><img src="img/j5.jpg" alt=""><img src="img/s_workers.jpg" alt=""><img src="img/p1.jpg" alt=""><img src="img/l1.jpg" alt=""></div></div>
@@ -340,7 +453,7 @@
     </div>
   </section>
 
-  <section class="rv" style="background:var(--sand)">
+  <section class="rv team-sec" style="background:var(--sand)">
     <p class="eyebrow">מי אנחנו</p>
     <h2>האחים חוברה</h2>
     <p class="muted">אליאור מנהל את החברה ואת העבודה מול האדריכלים. איתן מהנדס בניין, והוא זה שתפגשו באתר. אלעד, האח השלישי, אדריכל, ונכנס כשצריך תוכניות.</p>
