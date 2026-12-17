@@ -6,7 +6,7 @@
 <meta name="description" content="ברונזה חיפויים בע״מ - מעטפת חוץ לבניינים. תכנון, חומר, ביצוע.">
 <meta property="og:title" content="ברונזה חיפויים">
 <meta property="og:description" content="מעטפת חוץ לבניינים. תכנון · חומר · ביצוע">
-<meta property="og:image" content="https://bronz.co.il/img/school.jpg">
+<meta property="og:image" content="https://bronz.co.il/img/rc1.jpg">
 <link rel="icon" href="img/logo-he.png">
 <title>ברונזה חיפויים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,6 +150,26 @@
 
   @media (max-width:380px){h1{font-size:56px}.promise{font-size:28px}.team{gap:6px}}
 
+  /* ===== projects v2 ===== */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px -22px 0}
+  .trio img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
+  .full.loop{position:relative}
+  .full.loop video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+  .full.loop .label{position:absolute;right:16px;bottom:12px;color:#fff;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .more{margin-top:12px;background:none;border:1.5px solid var(--copper);color:var(--copper);border-radius:8px;padding:9px 14px;font:700 14px var(--body);cursor:pointer}
+  .more b{font-weight:700;background:var(--copper);color:#fff;border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+  .more:hover{background:var(--copper-pale)}
+  .lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:28px;cursor:pointer;display:grid;place-items:center}
+  .lb .prev{right:14px}.lb .next{left:14px}
+  .lb .cnt{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;letter-spacing:.1em;opacity:.8}
+  .in .trio img{opacity:1;transform:none}
+  .trio img{opacity:0;transform:scale(.94);transition:opacity .6s,transform .6s}
+  .in .trio img:nth-child(2){transition-delay:.08s}.in .trio img:nth-child(3){transition-delay:.16s}
+  @media (min-width:900px){
+    .trio{margin:8px 0 0;gap:8px}.trio img{border-radius:6px;aspect-ratio:4/3}
+    .project{grid-template-columns:320px minmax(0,1fr)}
+  }
+
   /* ===== motion ===== */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -194,7 +214,7 @@
   .lb.open{opacity:1;pointer-events:auto}
   .lb img{max-width:96vw;max-height:88vh;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.96);transition:transform .25s}
   .lb.open img{transform:none}
-  .lb button{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+  .lb .x{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
   @media (prefers-reduced-motion:reduce){
     .rv,.mosaic img,.duo img,.swatch,.strip img,.chain div,.letter,.letter .stamp,.intro *{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
     .full img{transform:none;transition:none}.marquee .track{animation:none}.btn.primary::after{display:none}
@@ -304,102 +324,48 @@
     <div><span data-count="5">0</span><small>סוגי חומר</small></div>
   </div>
 
-  <section class="project rv">
-    <div class="phead"><p class="eyebrow">פרויקטים נבחרים</p>
-    <h3>בית ספר, גני בן שמן</h3>
-    <p class="meta"><b>פייבר צמנט</b> · תכנון, חומר וביצוע: ברונזה</p></div>
-    <div class="pmedia"><a class="video" href="https://youtu.be/z3lBhCoy5RQ" aria-label="לצפייה בסרטון הפרויקט ביוטיוב">
-      <img src="img/school.jpg" alt="בית ספר בגני בן שמן עם חיפוי לוחות פייבר צמנט לבן, צילום רחפן" width="1080" height="607">
-      <span class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
-      <span class="label">סרטון רחפן · דקה וחצי</span>
-    </a></div>
+  <section class="project rv" id="p-lod">
+    <div class="phead"><h3>בית ספר, בן שמן, עיריית לוד</h3><p class="meta"><b>לוחות UHPC</b> · יבוא מספרד · 3,000 מ״ר</p><button type="button" class="more" data-g="lod">לכל התמונות של הפרויקט <b>9</b></button></div>
+    <div class="pmedia"><a class="video" href="https://youtu.be/z3lBhCoy5RQ" aria-label="לצפייה בסרטון הפרויקט ביוטיוב"><img src="img/lod1.jpg" alt=""><span class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span><span class="label">סרטון רחפן · דקה וחצי</span></a><div class="trio"><img src="img/lod1.jpg" alt="" data-g="lod" data-i="1"><img src="img/lod3.jpg" alt="" data-g="lod" data-i="2"><img src="img/s_play.jpg" alt="" data-g="lod" data-i="3"></div></div>
   </section>
-
-  <section class="project rv">
-    <div class="phead"><h3>מוסד חינוך, לוחות UHPC</h3>
-    <p class="meta"><b>2,800 מ״ר לוחות בטון UHPC</b> · יבוא מספרד</p></div>
-    <div class="pmedia"><div class="full"><img src="img/s_green2.jpg" alt="מבנה חינוך עם חיפוי לוחות בטון בגוני ירוק, עגורנים ברקע"></div>
-    <div class="duo" style="margin-top:6px">
-      <img src="img/s_green1.jpg" alt="חזית הלוחות הירוקים מול המגרש">
-      <img src="img/s_play.jpg" alt="החצר והחזית הצבעונית">
-    </div></div>
+  <section class="project rv" id="p-rc">
+    <div class="phead"><h3>אוניברסיטת רייכמן, הרצליה</h3><p class="meta"><b>מבנה ציבור, לוחות GRC</b> · 1,700 מ״ר · בניין גבריאלה דרהי לחדשנות</p><button type="button" class="more" data-g="rc">לכל התמונות של הפרויקט <b>7</b></button></div>
+    <div class="pmedia"><div class="full"><img src="img/rc1.jpg" alt="" data-g="rc" data-i="0"></div><div class="trio"><img src="img/rc2.jpg" alt="" data-g="rc" data-i="1"><img src="img/rc3.jpg" alt="" data-g="rc" data-i="2"><img src="img/s_panels.jpg" alt="" data-g="rc" data-i="3"></div></div>
   </section>
-
-  <section class="project rv">
-    <div class="phead"><h3>מבנה ציבור, לוחות GRC</h3>
-    <p class="meta"><b>1,700 מ״ר לוחות GRC</b> · חזית לבנה נקייה</p></div>
-    <div class="pmedia"><div class="full"><img src="img/s_grc2.jpg" alt="מבנה ציבור לבן עם חיפוי לוחות GRC, צילום רחפן"></div>
-    <div class="duo" style="margin-top:6px">
-      <img src="img/s_grc1.jpg" alt="הדמיה של המבנה">
-      <img src="img/s_crane.jpg" alt="לוחות מוכנים להתקנה באתר">
-    </div></div>
+  <section class="project rv" id="p-ar">
+    <div class="phead"><h3>בניין מגורים, ארנונה, ירושלים</h3><p class="meta"><b>חיפוי אלומיניום 2 מ״מ</b> · מרפסות, עמודים וממדים</p><button type="button" class="more" data-g="ar">לכל התמונות של הפרויקט <b>9</b></button></div>
+    <div class="pmedia"><div class="full"><img src="img/ar1.jpg" alt="" data-g="ar" data-i="0"></div><div class="trio"><img src="img/ar2.jpg" alt="" data-g="ar" data-i="1"><img src="img/ar4.jpg" alt="" data-g="ar" data-i="2"><img src="img/ar5.jpg" alt="" data-g="ar" data-i="3"></div></div>
   </section>
-
-  <section class="project rv">
-    <div class="phead"><h3>בניין מגורים, ארנונה, ירושלים</h3>
-    <p class="meta"><b>חיפוי חוץ מלא</b> · מרפסות, עמודים וממדים</p></div>
-    <div class="pmedia"><div class="full"><img src="img/p1.jpg" alt="בניין מגורים עם חיפוי אבן בהיר ומרפסות, צילום רחפן"></div>
-    <div class="mosaic">
-      <img src="img/j1.jpg" alt="עמוד מרפסות עגולות">
-      <img src="img/j5.jpg" alt="מרפסות גג עם מעקה זכוכית">
-      <img src="img/j7.jpg" alt="חזית אלכסונית">
-      <img class="wide" src="img/j4.jpg" alt="הבניין על רקע הפארק">
-      <img src="img/p3.jpg" alt="פינת בניין">
-    </div>
-    <div class="strip">
-      <img src="img/j2.jpg" alt="הבניין על רקע העיר">
-      <img src="img/j3.jpg" alt="הבניין על רקע הגבעה">
-      <img src="img/j6.jpg" alt="מרפסות עליונות">
-      <img src="img/p2.jpg" alt="חזית עם מרפסות זכוכית">
-      <img src="img/j8.jpg" alt="מבט מהרחוב">
-    </div></div>
+  <section class="project rv" id="p-mt">
+    <div class="phead"><h3>מתנ״ס, ארנונה, ירושלים</h3><p class="meta"><b>מבנה ציבור</b> · חיפוי פייבר צמנט כהה</p><button type="button" class="more" data-g="mt">לכל התמונות של הפרויקט <b>6</b></button></div>
+    <div class="pmedia"><div class="full"><img src="img/m1.jpg" alt="" data-g="mt" data-i="0"></div><div class="trio"><img src="img/mt1.jpg" alt="" data-g="mt" data-i="1"><img src="img/mt2.jpg" alt="" data-g="mt" data-i="2"><img src="img/mt3.jpg" alt="" data-g="mt" data-i="3"></div></div>
   </section>
-
-  <section class="project rv">
-    <div class="phead"><h3>מתנ״ס, ארנונה, ירושלים</h3>
-    <p class="meta"><b>מבנה ציבור</b> · חיפוי אבן ולוחות כהים</p></div>
-    <div class="pmedia"><div class="full"><img src="img/m1.jpg" alt="מבנה המתנס מלמעלה, חיפוי אבן בהיר"></div>
-    <div class="mosaic">
-      <img class="wide" src="img/k1.jpg" alt="כניסה עם לוחות כהים">
-      <img src="img/k2.jpg" alt="חלון ומסגרת כהה">
-      <img src="img/m2.jpg" alt="החצר והחזית">
-      <img src="img/k3.jpg" alt="חזית צדדית">
-      <img src="img/k4.jpg" alt="כניסת זכוכית">
-    </div></div>
+  <section class="project rv" id="p-al">
+    <div class="phead"><h3>בתים פרטיים, אלון מורה</h3><p class="meta"><b>לוחות דמוי עץ</b> · מגורים צמודי קרקע</p><button type="button" class="more" data-g="al">לכל התמונות של הפרויקט <b>7</b></button></div>
+    <div class="pmedia"><div class="full loop"><video autoplay muted loop playsinline poster="img/v1.jpg" src="img/alon_loop.mp4"></video><span class="label">צילום רחפן · המעבר בין הבתים</span></div><div class="trio"><img src="img/l2.jpg" alt="" data-g="al" data-i="1"><img src="img/l3.jpg" alt="" data-g="al" data-i="2"><img src="img/l4.jpg" alt="" data-g="al" data-i="3"></div></div>
   </section>
-
-  <section class="project rv">
-    <div class="phead"><h3>בתים פרטיים, אלון מורה</h3>
-    <p class="meta"><b>לוחות דמוי עץ</b> · מגורים צמודי קרקע</p></div>
-    <div class="pmedia"><div class="full"><img src="img/v1.jpg" alt="שני בתים פרטיים עם חיפוי לוחות דמוי עץ"></div>
-    <div class="mosaic">
-      <img src="img/l2.jpg" alt="לוח דמוי עץ, תקריב">
-      <img src="img/l3.jpg" alt="כניסה עם חיפוי עץ">
-      <img src="img/l5.jpg" alt="מדרגות בין הבתים">
-      <img class="wide" src="img/l1.jpg" alt="השכונה מלמעלה">
-      <img src="img/l4.jpg" alt="חזית בית">
-    </div>
-    <div class="strip">
-      <img src="img/v2.jpg" alt="השכונה על רקע ההרים">
-      <img src="img/v3.jpg" alt="חזית עם מרפסת זכוכית">
-    </div></div>
+  <section class="project rv" id="p-hz">
+    <div class="phead"><h3>מגורים, הרצל 12, ירושלים</h3><p class="meta"><b>חיפוי לוחות</b> · בניין מגורים</p><button type="button" class="more" data-g="hz">לכל התמונות של הפרויקט <b>5</b></button></div>
+    <div class="pmedia"><div class="full"><img src="img/hz1.jpg" alt="" data-g="hz" data-i="0"></div><div class="trio"><img src="img/hz2.jpg" alt="" data-g="hz" data-i="1"><img src="img/hz3.jpg" alt="" data-g="hz" data-i="2"><img src="img/hz4.jpg" alt="" data-g="hz" data-i="3"></div></div>
   </section>
-
-  <div class="marquee" aria-hidden="true"><div class="track"><img src="img/j3.jpg" alt=""><img src="img/s_green2.jpg" alt=""><img src="img/v1.jpg" alt=""><img src="img/m1.jpg" alt=""><img src="img/s_grc2.jpg" alt=""><img src="img/school.jpg" alt=""><img src="img/l3.jpg" alt=""><img src="img/k1.jpg" alt=""><img src="img/j5.jpg" alt=""><img src="img/s_workers.jpg" alt=""><img src="img/p1.jpg" alt=""><img src="img/l1.jpg" alt=""><img src="img/j3.jpg" alt=""><img src="img/s_green2.jpg" alt=""><img src="img/v1.jpg" alt=""><img src="img/m1.jpg" alt=""><img src="img/s_grc2.jpg" alt=""><img src="img/school.jpg" alt=""><img src="img/l3.jpg" alt=""><img src="img/k1.jpg" alt=""><img src="img/j5.jpg" alt=""><img src="img/s_workers.jpg" alt=""><img src="img/p1.jpg" alt=""><img src="img/l1.jpg" alt=""></div></div>
+  <section class="project rv" id="p-el">
+    <div class="phead"><h3>אלקטרה, חנה וסע, ראשון לציון</h3><p class="meta"><b>אלומיניום</b> · 4,000 מ״ר · תקרות וחיפוי</p><button type="button" class="more" data-g="el">לכל התמונות של הפרויקט <b>5</b></button></div>
+    <div class="pmedia"><div class="full"><img src="img/el1.jpg" alt="" data-g="el" data-i="0"></div><div class="trio"><img src="img/el2.jpg" alt="" data-g="el" data-i="1"><img src="img/el3.jpg" alt="" data-g="el" data-i="2"><img src="img/el4.jpg" alt="" data-g="el" data-i="3"></div></div>
+  </section>
+  <section class="project rv" id="p-av">
+    <div class="phead"><h3>אבני חפץ</h3><p class="meta"><b>HPL / פייבר צמנט</b> · לוחות מחורצים</p><button type="button" class="more" data-g="av">לכל התמונות של הפרויקט <b>5</b></button></div>
+    <div class="pmedia"><div class="full"><img src="img/av1.jpg" alt="" data-g="av" data-i="0"></div><div class="trio"><img src="img/av2.jpg" alt="" data-g="av" data-i="1"><img src="img/av3.jpg" alt="" data-g="av" data-i="2"><img src="img/av4.jpg" alt="" data-g="av" data-i="3"></div></div>
+  </section>
+  <section class="project rv" id="p-ta">
+    <div class="phead"><h3>בניין מגורים, תל אביב</h3><p class="meta"><b>חיפוי לוחות</b> · מרפסות וחזית</p><button type="button" class="more" data-g="ta">לכל התמונות של הפרויקט <b>4</b></button></div>
+    <div class="pmedia"><div class="full"><img src="img/ta1.jpg" alt="" data-g="ta" data-i="0"></div><div class="trio"><img src="img/ta2.jpg" alt="" data-g="ta" data-i="1"><img src="img/ta3.jpg" alt="" data-g="ta" data-i="2"><img src="img/ta4.jpg" alt="" data-g="ta" data-i="3"></div></div>
+  </section>
 
   <section class="field rv">
     <p class="eyebrow">מהמפעל ועד הקומה העליונה</p>
-    <h2>ככה זה נראה בשטח</h2>
-    <p>לוח גדול הוא לא סיפור פשוט. הוא יוצא מהמפעל, עולה במנוף, ונתפס על החזית בגובה. בענף שלנו יש תאונות, ולכן יש אצלנו כלל אחד שלא מתווכחים עליו: אף אחד לא נפגע באתר. הקבלן רוצה לדעת שאף עובד לא נפצע אצלו. גם אנחנו.</p>
-    <div class="mosaic">
-      <img class="wide" src="img/s_factory.jpg" alt="קו ייצור של לוחות במפעל">
-      <img src="img/s_panels.jpg" alt="לוחות ארוזים באתר">
-      <img src="img/s_workers.jpg" alt="צוות מתקין לוח על החזית">
-      <img src="img/s_lift.jpg" alt="במת הרמה בעבודה">
-      <img src="img/s_survey.jpg" alt="מדידה באתר עם אפודים זוהרים">
-      <img src="img/s_towers.jpg" alt="אתר בנייה עם עגורנים">
-      <img class="wide" src="img/s_bim.jpg" alt="תכנון חזית בתוכנה">
-    </div>
+    <h2>סיפורו של לוח</h2>
+    <p>הכול מתחיל בקו תכנון במחשב. משם זה יורד לפקודת ייצור במפעל, נארז על משטח ומועמס על משאית, נפרק במנוף באתר, מונף אל הקיר ומכסה את המבנה. ולאורך כל הדרך כלל אחד שלא מתווכחים עליו: אף אחד לא נפצע באתר. בטיחות ואיכות הולכות יחד.</p>
+    <div class="mosaic"><img class="wide" src="img/s_bim.jpg" alt="תכנון במחשב"><img src="img/s_factory.jpg" alt="ייצור במפעל"><img src="img/s_panels.jpg" alt="לוחות ארוזים באתר"><img src="img/s_lift.jpg" alt="הנפה"><img src="img/s_workers.jpg" alt="התקנה על החזית"><img class="wide" src="img/s_towers.jpg" alt="המבנה המחופה"></div>
   </section>
 
   <section class="letters rv">
@@ -436,20 +402,21 @@
       <div><b>3</b>עיבוד<small>במפעל או בשטח</small></div>
       <div><b>4</b>התקנה<small>על המבנה</small></div>
     </div>
-    <p class="muted">אצלנו זה לא עובד ככה. אנחנו מתכננים עם האדריכל, קונים את החומר, מעבדים אותו במפעל או באתר, ומתקינים בעצמנו. יש מי לדבר איתו מההתחלה ועד הסוף. ובסוף הפרויקט מקבלים גם חוברת מסודרת: מה נעשה, איך, ועם איזה חומר.</p>
+    <p class="muted">אצלנו זה לא עובד ככה. אנחנו מתכננים עם האדריכל, קונים את החומר, מעבדים אותו במפעל או באתר, ומתקינים בעצמנו. יש מי לדבר איתו מההתחלה ועד הסוף. וכבר בתחילת הפרויקט מקבלים חוברת מסודרת, תוכנית עבודה: מה ייעשה, איך, ועם איזה חומר.</p>
   </section>
 
   <section class="rv">
     <p class="eyebrow">חומרים</p>
     <h2>החומר שמתאים לפרויקט, לא החומר שנוח לנו למכור</h2>
-    <p class="muted">HPL, פייבר צמנט, אלומיניום, גרניט פורצלן, בטון אדריכלי. לכל אחד יש כמה יצרנים, כמה רמות, ויתרונות וחסרונות. יש תוכנית מהאדריכל? נעבוד לפיה. התקציב לא סוגר עם התוכנית? נגיד את זה בקול, ונציע פתרון שכן סוגר.</p>
+    <p class="muted">HPL, פייבר צמנט, אלומיניום, גרניט פורצלן, GRC ו-UHPC. לכל אחד יש כמה יצרנים, כמה רמות, ויתרונות וחסרונות. יש תוכנית מהאדריכל? נעבוד לפיה. התקציב לא סוגר עם התוכנית? נגיד את זה בקול, ונציע פתרון שכן סוגר.</p>
     <div class="swatches">
-      <div class="swatch"><img src="img/sw_fiber.jpg" alt=""><span>פייבר צמנט<small>גני בן שמן</small></span></div>
-      <div class="swatch"><img src="img/sw_stone.jpg" alt=""><span>אבן ולוחות גדולים<small>ארנונה, ירושלים</small></span></div>
-      <div class="swatch"><img src="img/sw_wood.jpg" alt=""><span>לוחות דמוי עץ<small>אלון מורה</small></span></div>
-      <div class="swatch"><img src="img/s_green3.jpg" alt=""><span>בטון UHPC<small>יבוא מספרד</small></span></div>
-      <div class="swatch"><img src="img/sw_alu.jpg" alt=""><span>לוחות כהים<small>מתנ״ס ארנונה</small></span></div>
-      <div class="swatch text"><div><b>HPL · גרניט פורצלן · אלומיניום · GRC</b><em>וגם לוחות שדורשים מנוף. זה המגרש שלנו.</em></div></div>
+      <div class="swatch"><img src="img/sw_uhpc.jpg" alt=""><span>UHPC, בטון אדריכלי<small>בן שמן · יבוא מספרד</small></span></div>
+      <div class="swatch"><img src="img/sw_grc.jpg" alt=""><span>GRC / UHPC<small>אוניברסיטת רייכמן</small></span></div>
+      <div class="swatch"><img src="img/sw_alu2.jpg" alt=""><span>אלומיניום 2 מ״מ<small>מגורים, ירושלים</small></span></div>
+      <div class="swatch"><img src="img/sw_fiber2.jpg" alt=""><span>פייבר צמנט<small>מתנ״ס ארנונה</small></span></div>
+      <div class="swatch"><img src="img/sw_wood2.jpg" alt=""><span>לוחות דמוי עץ<small>אלון מורה</small></span></div>
+      <div class="swatch"><img src="img/sw_hpl.jpg" alt=""><span>HPL / פייבר צמנט<small>לוחות מחורצים · אבני חפץ</small></span></div>
+      <div class="swatch text" style="grid-column:1/-1;aspect-ratio:auto;padding:22px"><div><b>HPL · פייבר צמנט · גרניט פורצלן · אלומיניום · GRC / UHPC</b><em>וגם לוחות שדורשים מנוף. זה המגרש שלנו.</em></div></div>
     </div>
   </section>
 
@@ -457,7 +424,7 @@
     <p class="eyebrow">מי אנחנו</p>
     <h2>האחים חוברה</h2>
     <p class="muted">אליאור מנהל את החברה ואת העבודה מול האדריכלים. איתן מהנדס בניין, והוא זה שתפגשו באתר. אלעד, האח השלישי, אדריכל, ונכנס כשצריך תוכניות.</p>
-    <figure class="group"><img src="img/brothers.jpg" alt="שלושת האחים חוברה" width="1200" height="900"><figcaption>מימין לשמאל: איתן, אליאור, אלעד</figcaption></figure>
+    <figure class="group"><img src="img/brothers.jpg" alt="שלושת האחים חוברה" width="1200" height="900"><figcaption>מימין לשמאל: אלעד, אליאור, איתן</figcaption></figure>
     <blockquote>מי שחותם איתנו, אנחנו נאמנים לאינטרס שלו. לא לאינטרסים שמסביב.<footer>אליאור חוברה</footer></blockquote>
     <div class="values"><span>אחריות</span><span>מקצועיות</span><span>נאמנות</span><span>בטיחות</span></div>
     <p class="muted">ארבע מילים שאנחנו לא תולים על הקיר אלא עובדים לפיהן. בטיחות כתובה אחרונה, אבל היא זו שמחליטה אם עובדים היום או לא.</p>
@@ -485,7 +452,7 @@
 
 </main>
 
-<div class="lb" id="lb" role="dialog" aria-label="תמונה מוגדלת"><button type="button" aria-label="סגירה">×</button><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-label="גלריית הפרויקט"><button type="button" class="x" aria-label="סגירה">×</button><button type="button" class="nav prev" aria-label="הקודמת">›</button><img alt=""><button type="button" class="nav next" aria-label="הבאה">‹</button><span class="cnt"></span></div>
 <script>
   (function(){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
@@ -494,10 +461,21 @@
       function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);}
       requestAnimationFrame(tick);});},{threshold:.6});
     document.querySelectorAll('[data-count]').forEach(function(el){cn.observe(el);});
-    var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-    document.querySelectorAll('.mosaic img,.duo img,.full img,.strip img').forEach(function(im){im.addEventListener('click',function(){lbi.src=im.src;lb.classList.add('open');});});
+    var G={lod:["school", "lod1", "lod3", "s_play", "lod2", "lod4", "lod6", "lod7", "lod5"],rc:["rc1", "rc2", "rc3", "s_panels", "rc5", "rc4", "rc6"],ar:["ar1", "ar2", "ar4", "ar5", "ar3", "ar6", "ar7", "p1", "j4"],mt:["m1", "mt1", "mt2", "mt3", "mt4", "m2"],al:["v1", "l2", "l3", "l4", "v2", "l1", "v3"],hz:["hz1", "hz2", "hz3", "hz4", "hz5"],el:["el1", "el2", "el3", "el4", "el5"],av:["av1", "av2", "av3", "av4", "av5"],ta:["ta1", "ta2", "ta3", "ta4"]};
+    var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),cnt=lb.querySelector('.cnt'),cur=null,idx=0;
+    function show(){lbi.src='img/'+G[cur][idx]+'.jpg';cnt.textContent=(idx+1)+' / '+G[cur].length;}
+    function open(g,i){cur=g;idx=i||0;show();lb.classList.add('open');}
     function close(){lb.classList.remove('open');}
-    lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+    function step(d){idx=(idx+d+G[cur].length)%G[cur].length;show();}
+    document.querySelectorAll('[data-g]').forEach(function(el){el.addEventListener('click',function(e){e.stopPropagation();open(el.dataset.g,+(el.dataset.i||0));});});
+    lb.querySelector('.x').addEventListener('click',close);
+    lb.querySelector('.prev').addEventListener('click',function(e){e.stopPropagation();step(-1);});
+    lb.querySelector('.next').addEventListener('click',function(e){e.stopPropagation();step(1);});
+    lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbi)close();});
+    document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1);});
+    var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+    lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)step(dx<0?1:-1);sx=null;});
+    document.querySelectorAll('.field .mosaic img').forEach(function(im){im.addEventListener('click',function(){G._f=[];lbi.src=im.src;cnt.textContent='';lb.classList.add('open');cur=null;});});
   })();
 </script>
 
