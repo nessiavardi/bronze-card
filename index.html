@@ -307,6 +307,17 @@
   .row.yt .chip{background:#FF0000}
   .contact .row.tel{background:rgba(184,113,79,.18);border-color:var(--copper)}
 
+  /* colorful headings */
+  .eyebrow{display:inline-block;background:var(--copper-pale);color:var(--copper);padding:5px 11px;border-radius:999px;letter-spacing:.16em}
+  .promo .eyebrow,.night .eyebrow,.contact .eyebrow{background:rgba(210,154,120,.18);color:var(--copper-light)}
+  .hl{display:inline-block;color:#fff;padding:.02em .14em .06em;border-radius:6px;transform:rotate(-1.5deg);line-height:1;box-shadow:0 6px 18px rgba(21,40,43,.14)}
+  .hl.c{background:var(--copper)}
+  .hl.t{background:var(--teal)}
+  .hl.g{background:#3E8E5A}
+  .rv .hl{transform:rotate(-1.5deg) scale(.96);opacity:0;transition:transform .5s .25s cubic-bezier(.2,.9,.3,1.3),opacity .4s .25s}
+  .rv.in .hl{transform:rotate(-1.5deg) scale(1);opacity:1}
+  .contact .eyebrow{margin-bottom:10px}
+
   /* ===== motion ===== */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -448,7 +459,7 @@
   </div>
 
   <section class="promo rv">
-    <div class="pcopy"><p class="eyebrow">סרטון התדמית</p><h2>הכירו את ברונזה</h2><p>שלושה אחים, מפעל, מנוף וחזית. שתי דקות וחצי על איך אנחנו עובדים.</p></div>
+    <div class="pcopy"><p class="eyebrow">סרטון התדמית</p><h2>הכירו את <mark class="hl c">ברונזה</mark></h2><p>שלושה אחים, מפעל, מנוף וחזית. שתי דקות וחצי על איך אנחנו עובדים.</p></div>
     <div class="pvid" id="promo-box">
       <video id="promo" controls playsinline preload="none" poster="img/s_green1.jpg" src="img/promo.mp4"></video>
       <button type="button" class="bigplay" id="promo-play" aria-label="להפעיל את סרטון התדמית"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><em>2:29</em></button>
@@ -457,7 +468,7 @@
 
   <section class="ba rv">
     <p class="eyebrow">לפני. אחרי.</p>
-    <h2>אותו רחוב, אותה נקודה</h2>
+    <h2>אותו רחוב, <mark class="hl c">אותה נקודה</mark></h2>
     <p class="muted">פעם אחת לפני שהגענו, ופעם אחת כשסיימנו. תגררו את הקו.</p>
     <div class="batabs" role="tablist">
       <button type="button" class="on" data-ba="hz" role="tab">הרצל 12, ירושלים</button>
@@ -511,7 +522,7 @@
   </section>
 
   <section class="story rv">
-    <div class="shead"><p class="eyebrow">מהמפעל ועד הקומה העליונה</p><h2>סיפורו של לוח</h2></div>
+    <div class="shead"><p class="eyebrow">מהמפעל ועד הקומה העליונה</p><h2>סיפורו <mark class="hl t">של לוח</mark></h2></div>
     <div class="sgrid">
       <div class="spin"><div class="sframe"><img class="s0 on" src="img/s_bim.jpg" alt=""><img class="s1" src="img/s_factory.jpg" alt=""><img class="s2" src="img/s_panels.jpg" alt=""><img class="s3" src="img/s_lift.jpg" alt=""><img class="s4" src="img/s_workers.jpg" alt=""><img class="s5" src="img/rc1.jpg" alt=""><div class="snum">01</div></div></div>
       <ol class="steps">
@@ -527,13 +538,13 @@
 
   <section class="night rv">
     <div class="nduo"><img src="img/lod5.jpg" alt="בן שמן בלילה"><img src="img/rc5.jpg" alt="רייכמן בלילה"></div>
-    <div class="ncopy"><p class="eyebrow">גם כשהאור כבה</p><h2>החזית היא מה שנשאר</h2><p>בן שמן ורייכמן, שעה אחרי השקיעה. חיפוי טוב לא צריך אור יום כדי להיראות טוב.</p></div>
+    <div class="ncopy"><p class="eyebrow">גם כשהאור כבה</p><h2>החזית היא <mark class="hl c">מה שנשאר</mark></h2><p>בן שמן ורייכמן, שעה אחרי השקיעה. חיפוי טוב לא צריך אור יום כדי להיראות טוב.</p></div>
   </section>
 
 
   <section class="letters rv">
     <p class="eyebrow">מה כתבו לנו אחרי המסירה</p>
-    <h2>שני פרויקטים, שני מכתבים</h2>
+    <h2>שני פרויקטים, <mark class="hl t">שני מכתבים</mark></h2>
     <p class="muted">לא ביקשנו. פשוט הגיעו למייל אחרי שהעבודה נגמרה. כמו שהם, בלי עריכה.</p>
     <div class="phones">
       <figure class="phone">
@@ -550,7 +561,7 @@
 
   <section class="process rv">
     <p class="eyebrow">למה ברונזה</p>
-    <h2>חברה אחת, מהתוכנית ועד הלוח האחרון על הקיר</h2>
+    <h2>חברה אחת, מהתוכנית ועד הלוח האחרון <mark class="hl g">על הקיר</mark></h2>
     <p class="lead">כשקונים ריצוף לבית, הולכים לחנות, קונים קרמיקה, ואז מתחילים לחפש רצף. בחיפוי חוץ זה בדרך כלל אותו סיפור: ספק אחד מביא לוחות, קבלן אחר מתקין, וכשיש בעיה כל אחד מצביע על השני.</p>
     <div class="chain">
       <div><b>1</b>תכנון<small>עם האדריכל</small></div>
@@ -563,7 +574,7 @@
 
   <section class="rv">
     <p class="eyebrow">חומרים</p>
-    <h2>החומר שמתאים לפרויקט, לא החומר שנוח לנו למכור</h2>
+    <h2>החומר שמתאים לפרויקט, לא החומר שנוח לנו <mark class="hl c">למכור</mark></h2>
     <p class="muted">HPL, פייבר צמנט, אלומיניום 2 מ״מ, גרניט פורצלן מושחל, סרגלי אלומיניום דמוי עץ, GRC ו-UHPC. לכל אחד יש כמה יצרנים, כמה רמות, ויתרונות וחסרונות. יש תוכנית מהאדריכל? נעבוד לפיה. התקציב לא סוגר עם התוכנית? נגיד את זה בקול, ונציע פתרון שכן סוגר.</p>
     <div class="swatches">
       <div class="swatch"><img src="img/sw_uhpc.jpg" alt=""><span>UHPC, בטון אדריכלי<small>בן שמן · יבוא מספרד</small></span></div>
@@ -577,13 +588,13 @@
   </section>
 
   <section class="map rv">
-    <div class="mcopy"><p class="eyebrow">איפה בנינו</p><h2>מהשומרון ועד השפלה</h2><p class="muted">ירושלים, לוד, הרצליה, ראשון לציון, תל אביב, אלון מורה ואבני חפץ. לחיצה על נקודה קופצת לפרויקט.</p></div>
+    <div class="mcopy"><p class="eyebrow">איפה בנינו</p><h2>מהשומרון <mark class="hl g">ועד השפלה</mark></h2><p class="muted">ירושלים, לוד, הרצליה, ראשון לציון, תל אביב, אלון מורה ואבני חפץ. לחיצה על נקודה קופצת לפרויקט.</p></div>
     <svg class="il" viewBox="-30 -10 220 470" role="img" aria-label="מפת הפרויקטים"><polygon points="137.0,14.2 155.0,11.8 150.0,47.2 142.0,70.8 137.0,112.1 135.0,165.2 125.0,224.2 120.0,283.2 100.0,330.4 85.0,401.2 75.0,454.3 70.0,448.4 40.0,354.0 22.0,297.4 5.0,253.7 30.0,212.4 45.0,188.8 58.0,155.8 64.0,145.1 70.0,106.2 79.0,68.4 87.0,47.2 90.0,36.6 110.0,35.4"/><a href="#p-ar" class="pin"><circle cx="102.0" cy="191.2" r="3.2"/><circle class="ring" cx="102.0" cy="191.2" r="3.2"/><text x="109.0" y="193.7" text-anchor="start">ירושלים</text></a><a href="#p-lod" class="pin"><circle cx="69.0" cy="171.1" r="3.2"/><circle class="ring" cx="69.0" cy="171.1" r="3.2"/><text x="62.0" y="173.6" text-anchor="end">לוד</text></a><a href="#p-rc" class="pin"><circle cx="64.0" cy="145.1" r="3.2"/><circle class="ring" cx="64.0" cy="145.1" r="3.2"/><text x="57.0" y="147.6" text-anchor="end">הרצליה</text></a><a href="#p-el" class="pin"><circle cx="60.0" cy="168.7" r="3.2"/><circle class="ring" cx="60.0" cy="168.7" r="3.2"/><text x="53.0" y="171.2" text-anchor="end">ראשון לציון</text></a><a href="#p-ta" class="pin"><circle cx="58.0" cy="156.9" r="3.2"/><circle class="ring" cx="58.0" cy="156.9" r="3.2"/><text x="51.0" y="159.4" text-anchor="end">תל אביב</text></a><a href="#p-al" class="pin"><circle cx="113.0" cy="138.1" r="3.2"/><circle class="ring" cx="113.0" cy="138.1" r="3.2"/><text x="120.0" y="140.6" text-anchor="start">אלון מורה</text></a><a href="#p-av" class="pin"><circle cx="88.0" cy="133.3" r="3.2"/><circle class="ring" cx="88.0" cy="133.3" r="3.2"/><text x="95.0" y="135.8" text-anchor="start">אבני חפץ</text></a></svg>
   </section>
 
   <section class="rv team-sec" style="background:var(--sand)">
     <p class="eyebrow">מי אנחנו</p>
-    <h2>האחים חוברה</h2>
+    <h2>האחים <mark class="hl c">חוברה</mark></h2>
     <p class="muted">אליאור מנהל את החברה ואת העבודה מול האדריכלים. איתן מהנדס בניין, והוא זה שתפגשו באתר. אלעד, האח השלישי, אדריכל, ונכנס כשצריך תוכניות.</p>
     <figure class="group"><img src="img/brothers.jpg" alt="שלושת האחים חוברה" width="1200" height="900"><figcaption>מימין לשמאל: אלעד, אליאור, איתן</figcaption></figure>
     <blockquote>מי שחותם איתנו, אנחנו נאמנים לאינטרס שלו. לא לאינטרסים שמסביב.<footer>אליאור חוברה</footer></blockquote>
@@ -593,7 +604,7 @@
 
   <section class="contact rv">
     <p class="eyebrow">דברו איתנו</p>
-    <h2>יש לכם תוכניות? שלחו, ונחזור עם הצעה</h2>
+    <h2>יש לכם תוכניות? שלחו, ונחזור <mark class="hl c">עם הצעה</mark></h2>
     <p class="who">ברונזה חיפויים בע״מ · מהשומרון, עובדים בכל מרכז הארץ</p>
     <div class="rows">
       <a class="row tel" href="tel:0507817615"><i class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg></i><span>אליאור חוברה</span><span class="ltr" style="margin-inline-start:auto">050-781-7615</span></a>
