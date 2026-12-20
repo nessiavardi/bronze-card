@@ -328,6 +328,10 @@
   .numbers .nic{display:block;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:rgba(210,154,120,.18);color:var(--copper-light);display:grid;place-items:center}
   .numbers .nic svg{width:18px;height:18px}
 
+  .playpill{border:0;cursor:pointer;font:700 13px var(--body);letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px;background:var(--copper);color:#fff;padding:9px 16px 9px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s}
+  .playpill:hover{transform:translateY(-1px)}
+  .playpill svg{width:14px;height:14px;fill:#fff}
+
   /* ===== motion ===== */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -469,7 +473,7 @@
   </div>
 
   <section class="promo rv">
-    <div class="pcopy"><p class="eyebrow">סרטון התדמית</p><h2>הכירו את <mark class="hl c">ברונזה</mark></h2><p>שלושה אחים, מפעל, מנוף וחזית. שתי דקות וחצי על איך אנחנו עובדים.</p></div>
+    <div class="pcopy"><button type="button" class="eyebrow playpill" id="promo-pill"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>להיכרות, לחצו כאן</button><h2>הכירו את <mark class="hl c">ברונזה</mark></h2><p>שלושה אחים, מפעל, מנוף וחזית. שתי דקות וחצי על איך אנחנו עובדים.</p></div>
     <div class="pvid" id="promo-box">
       <video id="promo" controls playsinline preload="none" poster="img/s_green1.jpg" src="img/promo.mp4"></video>
       <button type="button" class="bigplay" id="promo-play" aria-label="להפעיל את סרטון התדמית"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><em>2:29</em></button>
@@ -655,7 +659,7 @@
     steps.forEach(function(l){so.observe(l);});
 
     var pv=document.getElementById('promo'),pb=document.getElementById('promo-play');
-    if(pv&&pb){pb.addEventListener('click',function(){pb.classList.add('off');pv.muted=false;pv.play();});pv.addEventListener('pause',function(){if(pv.currentTime<pv.duration)pb.classList.remove('off');});pv.addEventListener('play',function(){pb.classList.add('off');});}
+    if(pv&&pb){function goPromo(){pb.classList.add('off');pv.muted=false;pv.play();document.getElementById('promo-box').scrollIntoView({behavior:'smooth',block:'center'});}pb.addEventListener('click',goPromo);var pp=document.getElementById('promo-pill');if(pp)pp.addEventListener('click',goPromo);pv.addEventListener('pause',function(){if(pv.currentTime<pv.duration)pb.classList.remove('off');});pv.addEventListener('play',function(){pb.classList.add('off');});}
 
     /* autoplay fallback for phones (low power mode, reduce motion, data saver) */
     function kick(){document.querySelectorAll('video.hv').forEach(function(v){v.muted=true;v.defaultMuted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});}
