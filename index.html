@@ -277,6 +277,23 @@
   }
   @media (prefers-reduced-motion:reduce){.hero2 video{display:none}.hero2 .brand,.hero2 .tag,.hero2 h1,.hero2 .promise,.hero2 .actions{opacity:1;transform:none;animation:none}.map .pin .ring{animation:none}}
 
+  .promo{background:var(--teal-deep);color:#fff;padding:36px 0 0}
+  .promo .pcopy{padding:0 22px 18px}
+  .promo .eyebrow{color:var(--copper-light)}.promo h2{color:#fff}.promo p{color:rgba(255,255,255,.78)}
+  .pvid{position:relative;background:#000;aspect-ratio:16/9}
+  .pvid video{width:100%;height:100%;object-fit:cover;display:block}
+  .bigplay{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(to top,rgba(14,47,51,.55),rgba(14,47,51,.05));display:grid;place-items:center;cursor:pointer;padding:0}
+  .bigplay span{width:84px;height:84px;border-radius:50%;background:var(--copper);display:grid;place-items:center;box-shadow:0 12px 34px rgba(0,0,0,.5);transition:transform .2s}
+  .bigplay:hover span{transform:scale(1.06)}
+  .bigplay svg{width:34px;height:34px;margin-inline-start:5px;fill:#fff}
+  .bigplay em{position:absolute;right:16px;bottom:14px;font-style:normal;font:700 13px var(--body);letter-spacing:.1em;color:#fff;background:rgba(14,47,51,.7);padding:5px 10px;border-radius:999px}
+  .bigplay.off{display:none}
+  @media (min-width:900px){
+    .promo{display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:48px;padding:56px 48px}
+    .promo .pcopy{padding:0}
+    .pvid{border-radius:12px;overflow:hidden}
+  }
+
   /* ===== motion ===== */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -416,6 +433,14 @@
     <div><span data-count="3">0</span><small>שנים</small></div>
     <div><span data-count="8">0</span><small>מוצרי חיפוי</small></div>
   </div>
+
+  <section class="promo rv">
+    <div class="pcopy"><p class="eyebrow">סרטון התדמית</p><h2>הכירו את ברונזה</h2><p>שלושה אחים, מפעל, מנוף וחזית. שתי דקות וחצי על איך אנחנו עובדים.</p></div>
+    <div class="pvid" id="promo-box">
+      <video id="promo" controls playsinline preload="none" poster="img/s_green1.jpg" src="img/promo.mp4"></video>
+      <button type="button" class="bigplay" id="promo-play" aria-label="להפעיל את סרטון התדמית"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><em>2:29</em></button>
+    </div>
+  </section>
 
   <section class="ba rv">
     <p class="eyebrow">לפני. אחרי.</p>
@@ -594,6 +619,9 @@
     var sfr=document.querySelector('.sframe'),snum=document.querySelector('.snum'),steps=document.querySelectorAll('.steps li');
     var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=+e.target.dataset.i;steps.forEach(function(l){l.classList.toggle('on',l===e.target);});sfr.querySelectorAll('img').forEach(function(im,k){im.classList.toggle('on',k===i);});snum.textContent=('0'+(i+1)).slice(-2);});},{rootMargin:'-45% 0px -45% 0px',threshold:0});
     steps.forEach(function(l){so.observe(l);});
+
+    var pv=document.getElementById('promo'),pb=document.getElementById('promo-play');
+    if(pv&&pb){pb.addEventListener('click',function(){pb.classList.add('off');pv.muted=false;pv.play();});pv.addEventListener('pause',function(){if(pv.currentTime<pv.duration)pb.classList.remove('off');});pv.addEventListener('play',function(){pb.classList.add('off');});}
     var G={lod:["school", "lod1", "lod3", "s_play", "lod2", "lod4", "lod6", "lod7", "lod5"],rc:["rc1", "rc2", "rc3", "s_panels", "rc5", "rc4", "rc6"],ar:["ar1", "ar2", "ar4", "ar5", "ar3", "ar6", "ar7", "p1", "j4"],mt:["m1", "mt1", "mt2", "mt3", "mt4", "m2"],al:["v1", "l2", "l3", "l4", "v2", "l1", "v3"],hz:["hz1", "hz2", "hz3", "hz4", "hz5"],el:["el1", "el2", "el3", "el4", "el5"],av:["av1", "av2", "av3", "av4", "av5"],ta:["ta1", "ta2", "ta3", "ta4"]};
     var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),cnt=lb.querySelector('.cnt'),cur=null,idx=0;
     function show(){lbi.src='img/'+G[cur][idx]+'.jpg';cnt.textContent=(idx+1)+' / '+G[cur].length;}
@@ -612,18 +640,6 @@
   })();
 </script>
 
-<script>
-  (function(){
-    var v=document.getElementById('promo'), b=document.getElementById('soundBtn');
-    if(!v||!b) return;
-    b.addEventListener('click',function(){
-      v.muted=!v.muted;
-      if(!v.muted && v.paused){ v.play(); }
-      b.setAttribute('aria-pressed', String(!v.muted));
-      b.querySelector('span').textContent = v.muted ? 'להפעיל סאונד' : 'להשתיק';
-    });
-  })();
-</script>
 
 </body>
 </html>
