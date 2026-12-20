@@ -10,14 +10,14 @@
 <link rel="icon" href="img/logo-he.png">
 <title>ברונזה חיפויים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Heebo:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Frank+Ruhl+Libre:wght@900&family=Heebo:wght@400;500;700&display=swap">
 <style>
   :root{
     --paper:#FFFFFF; --sand:#F7F1EA; --sand-deep:#EFE4D8;
     --ink:#15282B; --ink-soft:#4A5B5E; --ink-faint:#8A9699;
     --copper:#B8714F; --copper-light:#D29A78; --copper-pale:#F4E4D9;
     --teal:#143F45; --teal-deep:#0E2F33; --line:#E6DCD2;
-    --display:'Karantina','Heebo',Arial,sans-serif; --body:'Heebo',Arial,sans-serif;
+    --display:'Karantina','Heebo',Arial,sans-serif; --serif:'Frank Ruhl Libre','Noto Serif Hebrew',Georgia,serif; --body:'Heebo',Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html{color-scheme:light}
@@ -331,6 +331,14 @@
   .playpill{border:0;cursor:pointer;font:700 13px var(--body);letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px;background:var(--copper);color:#fff;padding:9px 16px 9px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .15s}
   .playpill:hover{transform:translateY(-1px)}
   .playpill svg{width:14px;height:14px;fill:#fff}
+
+  /* serif accents, matching the logo */
+  .hero2 h1{font-family:var(--serif);font-weight:900;font-size:clamp(48px,15vw,72px);line-height:1;letter-spacing:-.01em}
+  .hero2 .tag{font-family:var(--serif);font-weight:900;font-size:24px}
+  .phone figcaption q{font-family:var(--serif);font-weight:900;font-size:18px;line-height:1.45;color:var(--teal)}
+  .team-sec blockquote{font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.4;color:var(--teal)}
+  .values{font-family:var(--serif);font-weight:900;font-size:24px}
+  @media (min-width:900px){.hero2 h1{font-size:112px}.hero2 .tag{font-size:30px}.team-sec blockquote{font-size:26px}}
 
   /* ===== motion ===== */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
