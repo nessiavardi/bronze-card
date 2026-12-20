@@ -275,7 +275,7 @@
     .map{grid-template-columns:1fr 1fr;align-items:center;padding:56px 48px}
     .map .il{width:min(360px,90%)}
   }
-  @media (prefers-reduced-motion:reduce){.hero2 video{display:none}.hero2 .brand,.hero2 .tag,.hero2 h1,.hero2 .promise,.hero2 .actions{opacity:1;transform:none;animation:none}.map .pin .ring{animation:none}}
+  @media (prefers-reduced-motion:reduce){.hero2 .brand,.hero2 .tag,.hero2 h1,.hero2 .promise,.hero2 .actions{opacity:1;transform:none;animation:none}.map .pin .ring{animation:none}}
 
   .promo{background:var(--teal-deep);color:#fff;padding:36px 0 0}
   .promo .pcopy{padding:0 22px 18px}
@@ -317,6 +317,16 @@
   .rv .hl{transform:rotate(-1.5deg) scale(.96);opacity:0;transition:transform .5s .25s cubic-bezier(.2,.9,.3,1.3),opacity .4s .25s}
   .rv.in .hl{transform:rotate(-1.5deg) scale(1);opacity:1}
   .contact .eyebrow{margin-bottom:10px}
+
+  .hero2 .btn .chip{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .hero2 .btn .chip svg{width:18px;height:18px}
+  .hero2 .btn.primary{background:#fff;color:var(--teal-deep);border-color:#fff}
+  .hero2 .btn.primary:hover{background:var(--sand)}
+  .hero2 .btn.primary .chip{background:var(--copper);color:#fff}
+  .hero2 .btn.ghost .chip{background:#25D366;color:#fff}
+  .hero2 .brand{top:34px}
+  .numbers .nic{display:block;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:rgba(210,154,120,.18);color:var(--copper-light);display:grid;place-items:center}
+  .numbers .nic svg{width:18px;height:18px}
 
   /* ===== motion ===== */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -437,7 +447,7 @@
 <main class="card">
 
   <section class="hero2">
-    <video autoplay muted loop playsinline poster="img/rc1.jpg" src="img/hero.mp4"></video>
+    <video class="hv" autoplay muted loop playsinline preload="auto" disableremoteplayback poster="img/rc1.jpg" src="img/hero.mp4"></video>
     <div class="shade"></div>
     <img class="brand" src="img/logo-he.png" alt="ברונזה חיפויים בע״מ" width="455" height="585">
     <div class="hcopy">
@@ -445,17 +455,17 @@
       <h1>מעטפת חוץ<br>לבניינים</h1>
       <div class="promise"><span>תכנון</span><i>·</i><span>חומר</span><i>·</i><span>ביצוע</span></div>
       <div class="actions">
-        <a class="btn primary" href="tel:0507817615"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg>להתקשר לאליאור</a>
-        <a class="btn ghost" href="https://wa.me/972507817615"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>וואטסאפ</a>
+        <a class="btn primary" href="tel:0507817615"><i class="chip tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg></i>להתקשר לאליאור</a>
+        <a class="btn ghost" href="https://wa.me/972507817615"><i class="chip wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></i>וואטסאפ</a>
       </div>
     </div>
     <div class="hint" aria-hidden="true"><span></span></div>
   </section>
 
   <div class="numbers">
-    <div><span data-count="15">0</span><small>פרויקטים</small></div>
-    <div><span data-count="3">0</span><small>שנים</small></div>
-    <div><span data-count="8">0</span><small>מוצרי חיפוי</small></div>
+    <div><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg></i><span data-count="15">0</span><small>פרויקטים</small></div>
+    <div><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><span data-count="3">0</span><small>שנים</small></div>
+    <div><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg></i><span data-count="8">0</span><small>מוצרי חיפוי</small></div>
   </div>
 
   <section class="promo rv">
@@ -502,7 +512,7 @@
   </section>
   <section class="project rv" id="p-al">
     <div class="phead"><h3>בתים פרטיים, אלון מורה</h3><p class="meta"><b>סרגלי אלומיניום דמוי עץ</b> · מגורים צמודי קרקע</p><button type="button" class="more" data-g="al">לכל התמונות של הפרויקט <b>7</b></button></div>
-    <div class="pmedia"><div class="full loop"><video autoplay muted loop playsinline poster="img/v1.jpg" src="img/alon_loop.mp4"></video><span class="label">צילום רחפן · המעבר בין הבתים</span></div><div class="trio"><img src="img/l2.jpg" alt="" data-g="al" data-i="1"><img src="img/l3.jpg" alt="" data-g="al" data-i="2"><img src="img/l4.jpg" alt="" data-g="al" data-i="3"></div></div>
+    <div class="pmedia"><div class="full loop"><video class="hv" autoplay muted loop playsinline preload="metadata" disableremoteplayback poster="img/v1.jpg" src="img/alon_loop.mp4"></video><span class="label">צילום רחפן · המעבר בין הבתים</span></div><div class="trio"><img src="img/l2.jpg" alt="" data-g="al" data-i="1"><img src="img/l3.jpg" alt="" data-g="al" data-i="2"><img src="img/l4.jpg" alt="" data-g="al" data-i="3"></div></div>
   </section>
   <section class="project rv" id="p-hz">
     <div class="phead"><h3>מגורים, הרצל 12, ירושלים</h3><p class="meta"><b>חיפוי לוחות</b> · בניין מגורים</p><button type="button" class="more" data-g="hz">לכל התמונות של הפרויקט <b>5</b></button></div>
@@ -646,6 +656,11 @@
 
     var pv=document.getElementById('promo'),pb=document.getElementById('promo-play');
     if(pv&&pb){pb.addEventListener('click',function(){pb.classList.add('off');pv.muted=false;pv.play();});pv.addEventListener('pause',function(){if(pv.currentTime<pv.duration)pb.classList.remove('off');});pv.addEventListener('play',function(){pb.classList.add('off');});}
+
+    /* autoplay fallback for phones (low power mode, reduce motion, data saver) */
+    function kick(){document.querySelectorAll('video.hv').forEach(function(v){v.muted=true;v.defaultMuted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});}
+    kick();document.addEventListener('touchstart',kick,{passive:true,once:true});document.addEventListener('scroll',kick,{passive:true,once:true});document.addEventListener('click',kick,{once:true});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
     var G={lod:["school", "lod1", "lod3", "s_play", "lod2", "lod4", "lod6", "lod7", "lod5"],rc:["rc1", "rc2", "rc3", "s_panels", "rc5", "rc4", "rc6"],ar:["ar1", "ar2", "ar4", "ar5", "ar3", "ar6", "ar7", "p1", "j4"],mt:["m1", "mt1", "mt2", "mt3", "mt4", "m2"],al:["v1", "l2", "l3", "l4", "v2", "l1", "v3"],hz:["hz1", "hz2", "hz3", "hz4", "hz5"],el:["el1", "el2", "el3", "el4", "el5"],av:["av1", "av2", "av3", "av4", "av5"],ta:["ta1", "ta2", "ta3", "ta4"]};
     var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),cnt=lb.querySelector('.cnt'),cur=null,idx=0;
     function show(){lbi.src='img/'+G[cur][idx]+'.jpg';cnt.textContent=(idx+1)+' / '+G[cur].length;}
