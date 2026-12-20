@@ -172,6 +172,111 @@
     .project{grid-template-columns:320px minmax(0,1fr)}
   }
 
+  /* ===== v4 design ===== */
+  .hero2{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;padding:0 22px 44px;background:var(--teal-deep);overflow:hidden;color:#fff}
+  .hero2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:vin 1.6s .2s ease forwards}
+  @keyframes vin{to{opacity:1}}
+  .hero2 .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,47,51,.96) 0%,rgba(14,47,51,.55) 45%,rgba(14,47,51,.15) 100%)}
+  .hero2 .brand{position:absolute;top:22px;right:22px;width:92px;height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5));opacity:0;animation:rise .9s .4s ease forwards}
+  .hero2 .hcopy{position:relative;width:100%;min-width:0;max-width:560px}
+  .hero2 .tag{font-family:var(--display);font-size:30px;color:var(--copper-light);margin:0 0 6px;line-height:1}
+  .hero2 h1{font-size:clamp(60px,20vw,92px);line-height:.9;color:#fff;margin:0 0 14px}
+  .hero2 .promise{display:flex;gap:12px;font-family:var(--display);font-size:34px;color:var(--sand);margin:0 0 24px}
+  .hero2 .promise i{font-style:normal;color:var(--copper)}
+  .hero2 .actions{max-width:420px}
+  .hero2 .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+  .hero2 .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .hero2 .tag,.hero2 h1,.hero2 .promise,.hero2 .actions{opacity:0;transform:translateY(16px);animation:rise .8s ease forwards}
+  .hero2 .tag{animation-delay:.6s}.hero2 h1{animation-delay:.75s}.hero2 .promise{animation-delay:.9s}.hero2 .actions{animation-delay:1.05s}
+  .hero2 .hint{position:absolute;left:50%;bottom:14px;width:22px;height:36px;border:2px solid rgba(255,255,255,.5);border-radius:12px;transform:translateX(-50%)}
+  .hero2 .hint span{position:absolute;left:50%;top:6px;width:3px;height:8px;background:#fff;border-radius:2px;transform:translateX(-50%);animation:drop 1.6s infinite}
+  @keyframes drop{to{transform:translate(-50%,14px);opacity:0}}
+
+  .ba{background:var(--sand)}
+  .batabs{display:flex;gap:6px;margin:14px 0 12px;overflow-x:auto;scrollbar-width:none}
+  .batabs button{flex:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-soft);border-radius:999px;padding:8px 14px;font:700 13px var(--body);cursor:pointer}
+  .batabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .bawrap{position:relative;margin:0 -22px;aspect-ratio:4/3;overflow:hidden;background:#000;user-select:none;touch-action:pan-y}
+  .bawrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .bawrap .before{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+  .bawrap .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+  .bawrap .handle b{position:absolute;top:50%;left:50%;width:48px;height:48px;border-radius:50%;background:var(--copper);transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  .bawrap .handle b::before,.bawrap .handle b::after{content:'';position:absolute;top:50%;width:0;height:0;border:7px solid transparent;transform:translateY(-50%)}
+  .bawrap .handle b::before{right:9px;border-right-color:#fff}.bawrap .handle b::after{left:9px;border-left-color:#fff}
+  .bawrap .lbl{position:absolute;top:12px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#fff;background:rgba(14,47,51,.7);padding:5px 10px;border-radius:999px;pointer-events:none}
+  .bawrap .lbl.r{right:12px}.bawrap .lbl.l{left:12px}
+  .bawrap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;direction:ltr}
+
+  .story{padding:36px 0 0}
+  .story .shead{padding:0 22px}
+  .sgrid{display:grid}
+  .spin{position:sticky;top:0;z-index:2;background:var(--paper)}
+  .sframe{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--teal-deep)}
+  .sframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 6s linear}
+  .sframe img.on{opacity:1;transform:scale(1)}
+  .sframe .snum{position:absolute;right:18px;bottom:12px;font-family:var(--display);font-size:72px;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  .steps{list-style:none;margin:0;padding:10px 22px 10px}
+  .steps li{padding:26px 0 26px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .4s}
+  .steps li.on{opacity:1}
+  .steps li b{display:block;font-family:var(--body);font-size:12px;letter-spacing:.18em;color:var(--copper);margin-bottom:4px}
+  .steps li h4{font-family:var(--display);font-size:38px;line-height:1;margin:0 0 8px}
+  .steps li p{margin:0;max-width:40ch;color:var(--ink-soft)}
+
+  .night{background:var(--teal-deep);color:#fff;padding:0 0 40px}
+  .nduo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .nduo img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+  .ncopy{padding:30px 22px 0}
+  .ncopy .eyebrow{color:var(--copper-light)}.ncopy h2{color:#fff}.ncopy p{color:rgba(255,255,255,.78)}
+
+  .phones{display:grid;gap:34px;margin-top:22px}
+  .phone{margin:0}
+  .pframe{position:relative;width:min(300px,86%);margin:0 auto;aspect-ratio:9/18.5;border-radius:40px;background:#0f1416;padding:12px;box-shadow:0 30px 60px rgba(21,40,43,.28),inset 0 0 0 2px #2a3236}
+  .pframe .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:34%;height:22px;background:#0f1416;border-radius:0 0 16px 16px;z-index:2}
+  .pframe .screen{height:100%;border-radius:28px;overflow:auto;background:#fff;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pframe .screen::-webkit-scrollbar{display:none}
+  .pframe .screen img{width:100%;height:auto;display:block;padding-top:26px}
+  .phone figcaption{margin-top:16px;text-align:center}
+  .phone figcaption b{display:block;font-family:var(--display);font-size:28px;line-height:1}
+  .phone figcaption span{display:block;font-size:13px;color:var(--ink-faint);margin:4px 0 10px}
+  .phone figcaption q{quotes:none;display:block;font-size:16px;line-height:1.5;max-width:34ch;margin:0 auto 10px}
+  .phone .doc{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--copper);text-decoration:none}
+  .phone .doc svg{width:15px;height:15px}
+
+  .map{display:grid;gap:18px;background:var(--sand)}
+  .map .il{width:min(260px,70%);margin:0 auto;display:block;overflow:visible}
+  .map polygon{fill:var(--paper);stroke:var(--teal);stroke-width:1.6;stroke-linejoin:round}
+  .map .pin{cursor:pointer}
+  .map .pin circle{fill:var(--copper)}
+  .map .pin .ring{fill:none;stroke:var(--copper);stroke-width:1.2;opacity:.7;animation:ping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+  .map .pin text{font:700 9px var(--body);fill:var(--ink)}
+  .map .pin:hover text{fill:var(--copper)}
+  .project .pmedia img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .project .pmedia .full:hover img,.project .trio img:hover{transform:scale(1.03)}
+
+  @media (min-width:900px){
+    .hero2{min-height:min(92vh,900px);padding:0 48px 64px}
+    .hero2 .brand{width:120px;top:32px;right:48px}
+    .hero2 h1{font-size:150px}
+    .hero2 .tag{font-size:40px}.hero2 .promise{font-size:44px}
+    .ba{display:grid;grid-template-columns:1fr 1.5fr;gap:0 48px;align-items:start}
+    .ba>*{grid-column:1}.ba .bawrap{grid-column:2;grid-row:1/span 4;margin:0;border-radius:10px;aspect-ratio:4/3}
+    .story{padding:56px 0 0}.story .shead{padding:0 48px}
+    .sgrid{grid-template-columns:1.2fr 1fr;align-items:start}
+    .spin{top:0;height:min(100vh,900px);display:flex;align-items:center;padding:0 0 0 48px}
+    .sframe{width:100%;aspect-ratio:4/3;border-radius:12px}
+    .steps{padding:10vh 48px 20vh}
+    .steps li{min-height:52vh;display:flex;flex-direction:column;justify-content:center;border-top:0}
+    .steps li h4{font-size:54px}
+    .night{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:48px;padding:0 48px 0 0}
+    .nduo{gap:8px}.nduo img{aspect-ratio:4/5}
+    .ncopy{padding:40px 0}
+    .phones{grid-template-columns:1fr 1fr;gap:48px}
+    .map{grid-template-columns:1fr 1fr;align-items:center;padding:56px 48px}
+    .map .il{width:min(360px,90%)}
+  }
+  @media (prefers-reduced-motion:reduce){.hero2 video{display:none}.hero2 .brand,.hero2 .tag,.hero2 h1,.hero2 .promise,.hero2 .actions{opacity:1;transform:none;animation:none}.map .pin .ring{animation:none}}
+
   /* ===== motion ===== */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -290,41 +395,45 @@
 
 <main class="card">
 
-  <div class="top">
-    <img src="img/logo-he.png" alt="ברונזה חיפויים בע״מ" width="455" height="585">
-    <span>מעטפת חוץ לבניינים</span>
-  </div>
-
-  <section class="hero">
-    <video id="promo" autoplay muted loop playsinline poster="img/s_green1.jpg" src="img/promo.mp4"></video>
-    <span class="tagline">סרטון תדמית · 2:29</span>
-    <button class="sound" id="soundBtn" type="button" aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
-      <span>להפעיל סאונד</span>
-    </button>
-  </section>
-
-  <div class="intro">
-    <p class="tag">אתם בפנים, אנחנו בחזית!</p>
-    <h1>מעטפת חוץ לבניינים</h1>
-    <div class="promise"><span>תכנון</span><i>·</i><span>חומר</span><i>·</i><span>ביצוע</span></div>
-    <div class="actions">
-      <a class="btn primary" href="tel:0507817615">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg>
-        להתקשר לאליאור
-      </a>
-      <a class="btn ghost" href="https://wa.me/972507817615">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
-        וואטסאפ
-      </a>
+  <section class="hero2">
+    <video autoplay muted loop playsinline poster="img/rc1.jpg" src="img/hero.mp4"></video>
+    <div class="shade"></div>
+    <img class="brand" src="img/logo-he.png" alt="ברונזה חיפויים בע״מ" width="455" height="585">
+    <div class="hcopy">
+      <p class="tag">אתם בפנים, אנחנו בחזית!</p>
+      <h1>מעטפת חוץ<br>לבניינים</h1>
+      <div class="promise"><span>תכנון</span><i>·</i><span>חומר</span><i>·</i><span>ביצוע</span></div>
+      <div class="actions">
+        <a class="btn primary" href="tel:0507817615"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2z"/></svg>להתקשר לאליאור</a>
+        <a class="btn ghost" href="https://wa.me/972507817615"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>וואטסאפ</a>
+      </div>
     </div>
-  </div>
+    <div class="hint" aria-hidden="true"><span></span></div>
+  </section>
 
   <div class="numbers">
     <div><span data-count="15">0</span><small>פרויקטים</small></div>
     <div><span data-count="3">0</span><small>שנים</small></div>
     <div><span data-count="8">0</span><small>מוצרי חיפוי</small></div>
   </div>
+
+  <section class="ba rv">
+    <p class="eyebrow">לפני. אחרי.</p>
+    <h2>אותו רחוב, אותה נקודה</h2>
+    <p class="muted">פעם אחת לפני שהגענו, ופעם אחת כשסיימנו. תגררו את הקו.</p>
+    <div class="batabs" role="tablist">
+      <button type="button" class="on" data-ba="hz" role="tab">הרצל 12, ירושלים</button>
+      <button type="button" data-ba="lod" role="tab">בן שמן, לוד</button>
+      <button type="button" data-ba="rc" role="tab">רייכמן, הרצליה</button>
+    </div>
+    <div class="bawrap" id="ba">
+      <img class="after" src="img/ba_hz_after.jpg" alt="אחרי">
+      <div class="before"><img src="img/ba_hz_before.jpg" alt="לפני"></div>
+      <div class="handle"><b></b></div>
+      <span class="lbl r">לפני</span><span class="lbl l">אחרי</span>
+      <input type="range" min="2" max="98" value="50" aria-label="גרירה בין לפני ואחרי">
+    </div>
+  </section>
 
   <section class="project rv" id="p-lod">
     <div class="phead"><h3>בית ספר, בן שמן, עיריית לוד</h3><p class="meta"><b>לוחות UHPC</b> · יבוא מספרד · 3,000 מ״ר</p><button type="button" class="more" data-g="lod">לכל התמונות של הפרויקט <b>9</b></button></div>
@@ -363,36 +472,43 @@
     <div class="pmedia"><div class="full"><img src="img/ta1.jpg" alt="" data-g="ta" data-i="0"></div><div class="trio"><img src="img/ta2.jpg" alt="" data-g="ta" data-i="1"><img src="img/ta3.jpg" alt="" data-g="ta" data-i="2"><img src="img/ta4.jpg" alt="" data-g="ta" data-i="3"></div></div>
   </section>
 
-  <section class="field rv">
-    <p class="eyebrow">מהמפעל ועד הקומה העליונה</p>
-    <h2>סיפורו של לוח</h2>
-    <p>הכול מתחיל בקו תכנון במחשב. משם זה יורד לפקודת ייצור במפעל, נארז על משטח ומועמס על משאית, נפרק במנוף באתר, מונף אל הקיר ומכסה את המבנה. ולאורך כל הדרך כלל אחד שלא מתווכחים עליו: אף אחד לא נפצע באתר. בטיחות ואיכות הולכות יחד.</p>
-    <div class="mosaic"><img class="wide" src="img/s_bim.jpg" alt="תכנון במחשב"><img src="img/s_factory.jpg" alt="ייצור במפעל"><img src="img/s_panels.jpg" alt="לוחות ארוזים באתר"><img src="img/s_lift.jpg" alt="הנפה"><img src="img/s_workers.jpg" alt="התקנה על החזית"><img class="wide" src="img/s_towers.jpg" alt="המבנה המחופה"></div>
+  <section class="story rv">
+    <div class="shead"><p class="eyebrow">מהמפעל ועד הקומה העליונה</p><h2>סיפורו של לוח</h2></div>
+    <div class="sgrid">
+      <div class="spin"><div class="sframe"><img class="s0 on" src="img/s_bim.jpg" alt=""><img class="s1" src="img/s_factory.jpg" alt=""><img class="s2" src="img/s_panels.jpg" alt=""><img class="s3" src="img/s_lift.jpg" alt=""><img class="s4" src="img/s_workers.jpg" alt=""><img class="s5" src="img/rc1.jpg" alt=""><div class="snum">01</div></div></div>
+      <ol class="steps">
+        <li class="on" data-i="0"><b>01</b><h4>קו תכנון</h4><p>הכול מתחיל בקו במחשב. לפני שחותכים לוח אחד, יש Shop Drawing מאושר: מה ייעשה, איך, ועם איזה חומר.</p></li>
+        <li data-i="1"><b>02</b><h4>פקודת ייצור</h4><p>הקו יורד למפעל. כל לוח נחתך למידה, מקודח, ומסומן לפי מקומו על הקיר.</p></li>
+        <li data-i="2"><b>03</b><h4>משטח ומשאית</h4><p>הלוחות נארזים על משטח ומועמסים. לוח גדול הוא כבד, ולכן כל מסירה מתוכננת מראש.</p></li>
+        <li data-i="3"><b>04</b><h4>מנוף</h4><p>באתר הלוח נפרק במנוף ומונף אל הקיר, בגובה, עם צוות שלנו ולא של אף אחד אחר.</p></li>
+        <li data-i="4"><b>05</b><h4>התקנה</h4><p>הלוח נתפס, מיושר, ומכסה את המבנה. וכלל אחד שלא מתווכחים עליו: אף אחד לא נפצע באתר.</p></li>
+        <li data-i="5"><b>06</b><h4>החזית</h4><p>בטיחות ואיכות הולכות יחד. זה מה שנשאר על הקיר עשרים שנה.</p></li>
+      </ol>
+    </div>
   </section>
+
+  <section class="night rv">
+    <div class="nduo"><img src="img/lod5.jpg" alt="בן שמן בלילה"><img src="img/rc5.jpg" alt="רייכמן בלילה"></div>
+    <div class="ncopy"><p class="eyebrow">גם כשהאור כבה</p><h2>החזית היא מה שנשאר</h2><p>בן שמן ורייכמן, שעה אחרי השקיעה. חיפוי טוב לא צריך אור יום כדי להיראות טוב.</p></div>
+  </section>
+
 
   <section class="letters rv">
     <p class="eyebrow">מה כתבו לנו אחרי המסירה</p>
     <h2>שני פרויקטים, שני מכתבים</h2>
-    <p class="muted">לא ביקשנו. פשוט הגיעו למייל אחרי שהעבודה נגמרה.</p>
-
-    <div class="letter">
-      <span class="stamp">מכתב מקורי</span>
-      <p class="proj">חניון אוטובוסים, ראשון לציון</p>
-      <p class="from">התקנת תקרות · הלקוח: נת״ע, נתיבי תחבורה עירונית · קבלן ראשי: אלקטרה · יבואן: נוי שטרן</p>
-      <q>התקנת התקרות בוצעה בצורה מושלמת, תוך הקפדה יתרה על כל ההוראות וההנחיות. בענף שלנו, שיתוף פעולה כזה, המשלב קשב רב, ירידה לפרטים, איכות ביצוע בלתי מתפשרת ועמידה בלוחות הזמנים, אינו מובן מאליו כלל.</q>
-      <p class="sig"><b>איציק</b>, נוי שטרן פרויקטים בע״מ, יבואן · יולי 2026</p>
-      <a class="doc" href="docs/recommendation-neu-stern.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>לקריאת המכתב המלא</a>
-    </div>
-
-    <div class="letter">
-      <span class="stamp">פיקוח עליון</span>
-      <p class="proj">הפקולטה לרפואה, אוניברסיטת רייכמן</p>
-      <p class="from">חזית חמישית, לוברים · דוח קונסטרוקטור אחרי פיקוח עליון</p>
-      <q>אני מבקש לציין לטובה את ההשתדלות והאכפתיות של איתן, את המקצועיות שלו ואת היצירתיות שלו להציע פתרונות לבעיות חיזוק ותפיסה לא פשוטות. האלמנטים שבדקתי מחוברים ויציבים.</q>
-      <p class="sig"><b>רפי בט</b>, מהנדס קונסטרוקציה · נובמבר 2025</p>
-      <a class="doc" href="docs/recommendation-medical-faculty.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>לקריאת הדוח המלא</a>
+    <p class="muted">לא ביקשנו. פשוט הגיעו למייל אחרי שהעבודה נגמרה. כמו שהם, בלי עריכה.</p>
+    <div class="phones">
+      <figure class="phone">
+        <div class="pframe"><div class="notch"></div><div class="screen"><img src="img/letter_neustern.jpg" alt="מכתב ההמלצה של נוי שטרן פרויקטים"></div></div>
+        <figcaption><b>חניון אוטובוסים, ראשון לציון</b><span>הלקוח: נת״ע · קבלן ראשי: אלקטרה · יבואן: נוי שטרן</span><q>שיתוף פעולה כזה, המשלב קשב רב, ירידה לפרטים, איכות ביצוע בלתי מתפשרת ועמידה בלוחות הזמנים, אינו מובן מאליו כלל.</q><a class="doc" href="docs/recommendation-neu-stern.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>המכתב המקורי</a></figcaption>
+      </figure>
+      <figure class="phone">
+        <div class="pframe"><div class="notch"></div><div class="screen"><img src="img/letter_rafi.jpg" alt="דוח הפיקוח העליון של רפי בט"></div></div>
+        <figcaption><b>הפקולטה לרפואה, אוניברסיטת רייכמן</b><span>חזית חמישית, לוברים · דוח קונסטרוקטור אחרי פיקוח עליון</span><q>אני מבקש לציין לטובה את ההשתדלות והאכפתיות של איתן, את המקצועיות שלו ואת היצירתיות שלו להציע פתרונות.</q><a class="doc" href="docs/recommendation-medical-faculty.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>הדוח המקורי</a></figcaption>
+      </figure>
     </div>
   </section>
+
 
   <section class="process rv">
     <p class="eyebrow">למה ברונזה</p>
@@ -420,6 +536,11 @@
       <div class="swatch"><img src="img/sw_hpl.jpg" alt=""><span>HPL / פייבר צמנט<small>לוחות מחורצים · אבני חפץ</small></span></div>
       <div class="swatch text" style="grid-column:1/-1;aspect-ratio:auto;padding:22px"><div><b>HPL · פייבר צמנט · אלומיניום · גרניט פורצלן מושחל · סרגלי אלומיניום דמוי עץ · GRC / UHPC</b><em>וגם לוחות שדורשים מנוף. זה המגרש שלנו.</em></div></div>
     </div>
+  </section>
+
+  <section class="map rv">
+    <div class="mcopy"><p class="eyebrow">איפה בנינו</p><h2>מהשומרון ועד השפלה</h2><p class="muted">ירושלים, לוד, הרצליה, ראשון לציון, תל אביב, אלון מורה ואבני חפץ. לחיצה על נקודה קופצת לפרויקט.</p></div>
+    <svg class="il" viewBox="-30 -10 220 470" role="img" aria-label="מפת הפרויקטים"><polygon points="137.0,14.2 155.0,11.8 150.0,47.2 142.0,70.8 137.0,112.1 135.0,165.2 125.0,224.2 120.0,283.2 100.0,330.4 85.0,401.2 75.0,454.3 70.0,448.4 40.0,354.0 22.0,297.4 5.0,253.7 30.0,212.4 45.0,188.8 58.0,155.8 64.0,145.1 70.0,106.2 79.0,68.4 87.0,47.2 90.0,36.6 110.0,35.4"/><a href="#p-ar" class="pin"><circle cx="102.0" cy="191.2" r="3.2"/><circle class="ring" cx="102.0" cy="191.2" r="3.2"/><text x="109.0" y="193.7" text-anchor="start">ירושלים</text></a><a href="#p-lod" class="pin"><circle cx="69.0" cy="171.1" r="3.2"/><circle class="ring" cx="69.0" cy="171.1" r="3.2"/><text x="62.0" y="173.6" text-anchor="end">לוד</text></a><a href="#p-rc" class="pin"><circle cx="64.0" cy="145.1" r="3.2"/><circle class="ring" cx="64.0" cy="145.1" r="3.2"/><text x="57.0" y="147.6" text-anchor="end">הרצליה</text></a><a href="#p-el" class="pin"><circle cx="60.0" cy="168.7" r="3.2"/><circle class="ring" cx="60.0" cy="168.7" r="3.2"/><text x="53.0" y="171.2" text-anchor="end">ראשון לציון</text></a><a href="#p-ta" class="pin"><circle cx="58.0" cy="156.9" r="3.2"/><circle class="ring" cx="58.0" cy="156.9" r="3.2"/><text x="51.0" y="159.4" text-anchor="end">תל אביב</text></a><a href="#p-al" class="pin"><circle cx="113.0" cy="138.1" r="3.2"/><circle class="ring" cx="113.0" cy="138.1" r="3.2"/><text x="120.0" y="140.6" text-anchor="start">אלון מורה</text></a><a href="#p-av" class="pin"><circle cx="88.0" cy="133.3" r="3.2"/><circle class="ring" cx="88.0" cy="133.3" r="3.2"/><text x="95.0" y="135.8" text-anchor="start">אבני חפץ</text></a></svg>
   </section>
 
   <section class="rv team-sec" style="background:var(--sand)">
@@ -463,6 +584,16 @@
       function tick(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);}
       requestAnimationFrame(tick);});},{threshold:.6});
     document.querySelectorAll('[data-count]').forEach(function(el){cn.observe(el);});
+
+    /* before/after */
+    var baw=document.getElementById('ba'),bar=baw.querySelector('input'),bab=baw.querySelector('.before'),bah=baw.querySelector('.handle');
+    function setBa(v){bab.style.clipPath='inset(0 0 0 '+(100-v)+'%)';bah.style.left=(100-v)+'%';}
+    bar.addEventListener('input',function(){setBa(+bar.value);}); setBa(50);
+    document.querySelectorAll('.batabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.batabs button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');var k=b.dataset.ba;baw.querySelector('.after').src='img/ba_'+k+'_after.jpg';bab.querySelector('img').src='img/ba_'+k+'_before.jpg';bar.value=50;setBa(50);});});
+    /* story */
+    var sfr=document.querySelector('.sframe'),snum=document.querySelector('.snum'),steps=document.querySelectorAll('.steps li');
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=+e.target.dataset.i;steps.forEach(function(l){l.classList.toggle('on',l===e.target);});sfr.querySelectorAll('img').forEach(function(im,k){im.classList.toggle('on',k===i);});snum.textContent=('0'+(i+1)).slice(-2);});},{rootMargin:'-45% 0px -45% 0px',threshold:0});
+    steps.forEach(function(l){so.observe(l);});
     var G={lod:["school", "lod1", "lod3", "s_play", "lod2", "lod4", "lod6", "lod7", "lod5"],rc:["rc1", "rc2", "rc3", "s_panels", "rc5", "rc4", "rc6"],ar:["ar1", "ar2", "ar4", "ar5", "ar3", "ar6", "ar7", "p1", "j4"],mt:["m1", "mt1", "mt2", "mt3", "mt4", "m2"],al:["v1", "l2", "l3", "l4", "v2", "l1", "v3"],hz:["hz1", "hz2", "hz3", "hz4", "hz5"],el:["el1", "el2", "el3", "el4", "el5"],av:["av1", "av2", "av3", "av4", "av5"],ta:["ta1", "ta2", "ta3", "ta4"]};
     var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),cnt=lb.querySelector('.cnt'),cur=null,idx=0;
     function show(){lbi.src='img/'+G[cur][idx]+'.jpg';cnt.textContent=(idx+1)+' / '+G[cur].length;}
