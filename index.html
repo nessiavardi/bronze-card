@@ -381,6 +381,16 @@
     .sd{max-width:720px}
   }
 
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .team figure{margin:0}
+  .team img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:3px solid var(--paper);box-shadow:0 10px 26px rgba(21,40,43,.14)}
+  .team figcaption{margin-top:10px;font-family:var(--serif);font-weight:900;font-size:15px;line-height:1.25;color:var(--teal)}
+  .team figcaption small{display:block;font-family:var(--body);font-weight:400;font-size:11.5px;color:var(--ink-faint);margin-top:3px;line-height:1.3}
+  @media (min-width:900px){
+    .team-sec .team{grid-column:2;grid-row:1/span 6;margin:0;align-self:center;gap:16px}
+    .team figcaption{font-size:20px}.team figcaption small{font-size:13px}
+  }
+
   /* ===== motion ===== */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -653,8 +663,12 @@
   <section class="rv team-sec" style="background:var(--sand)">
     <p class="eyebrow">מי אנחנו</p>
     <h2>האחים <mark class="hl c">חוברה</mark></h2>
-    <p class="muted">אליאור מנהל את החברה ואת העבודה מול האדריכלים. איתן מהנדס בניין, והוא זה שתפגשו באתר. אלעד, האח השלישי, אדריכל, ונכנס כשצריך תוכניות.</p>
-    <figure class="group"><img src="img/brothers.jpg" alt="שלושת האחים חוברה" width="1200" height="900"><figcaption>מימין לשמאל: אלעד, אליאור, איתן</figcaption></figure>
+    <p class="muted">שלושה אחים, חברה אחת. אליאור מול הלקוח והאדריכל, איתן באתר, אלעד על התוכניות.</p>
+    <div class="team">
+      <figure><img src="img/elior.jpg" alt="אליאור חוברה" width="900" height="900"><figcaption>אליאור חוברה<small>מנכ״ל ומייסד שותף</small></figcaption></figure>
+      <figure><img src="img/eitan.jpg" alt="איתן חוברה" width="900" height="900"><figcaption>איתן חוברה<small>מהנדס החברה, מנהל ביצוע</small></figcaption></figure>
+      <figure><img src="img/elad.jpg" alt="אלעד חוברה" width="900" height="900"><figcaption>אלעד חוברה<small>אדריכל ומתכנן</small></figcaption></figure>
+    </div>
     <blockquote>מי שחותם איתנו, אנחנו נאמנים לאינטרס שלו. לא לאינטרסים שמסביב.<footer>אליאור חוברה</footer></blockquote>
     <div class="values"><span>אחריות</span><span>מקצועיות</span><span>נאמנות</span><span>בטיחות</span></div>
     <p class="muted">ארבע מילים שאנחנו לא תולים על הקיר אלא עובדים לפיהן. בטיחות כתובה אחרונה, אבל היא זו שמחליטה אם עובדים היום או לא.</p>
