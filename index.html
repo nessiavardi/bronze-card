@@ -58,7 +58,7 @@
   .btn svg{width:18px;height:18px;flex:none}
   .btn:focus-visible,.sound:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 
-  .numbers{display:grid;grid-template-columns:repeat(3,1fr);background:var(--teal);color:#fff;padding:22px 22px}
+  .numbers{display:grid;grid-template-columns:repeat(2,1fr);row-gap:18px;background:var(--teal);color:#fff;padding:22px 22px}
   .numbers div{font-family:var(--display);font-size:54px;line-height:1;color:var(--copper-light);text-align:center}
   .numbers small{display:block;font-family:var(--body);font-size:12px;color:rgba(255,255,255,.75);margin-top:6px;letter-spacing:.06em}
 
@@ -461,7 +461,7 @@
     .hero2 .hcopy{max-width:1200px;margin:0 auto;width:100%}
     .hero2 h1{font-size:120px}
     .numbers,.clients{padding-left:48px;padding-right:48px}
-    .numbers{max-width:none}.numbers>div{max-width:400px;margin:0 auto;width:100%}
+    .numbers{max-width:none;grid-template-columns:repeat(4,1fr)}.numbers>div{max-width:400px;margin:0 auto;width:100%}
     .clients ul{font-size:20px;gap:8px 40px}
     .promo,.ba,.process,.projects,.story,.letters,#materials,.map,.team-sec,.contact{max-width:1200px;margin-left:auto;margin-right:auto}
     .projects{padding:56px 48px}
@@ -626,7 +626,7 @@
 
   <div class="numbers">
     <div><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></i><span data-count="8700">8,700</span><small>מ״ר חיפוי ומעלה</small></div>
-    <div><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg></i><span data-count="8">8</span><small>מוצרי חיפוי</small></div>
+    <div><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg></i><span data-count="8">8</span><small>מוצרי חיפוי</small></div><div><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i><span data-count="0">0</span><small>תאונות עבודה</small></div>
   </div>
 
   <div class="clients" aria-label="לקוחות ושותפים"><span>עובדים עם</span><ul><li>נת״ע</li><li>אלקטרה</li><li>אוניברסיטת רייכמן</li><li>עיריית לוד</li><li>נוי שטרן פרויקטים</li></ul></div>
@@ -699,8 +699,8 @@
         <div class="cbody"><span class="ctag">מגורים</span><h3>בתים פרטיים, אלון מורה</h3><p class="meta">סרגלי אלומיניום דמוי עץ</p><button type="button" class="more" data-g="al">לכל התמונות</button></div>
       </article>
       <article class="pcard rv" id="p-hz" data-type="מגורים">
-        <div class="cmedia"><img src="img/hz1.jpg" alt="הרצל 12, ירושלים, חיפוי לוחות · בניין מגורים" loading="lazy" data-g="hz" data-i="0"></div>
-        <div class="cbody"><span class="ctag">מגורים</span><h3>הרצל 12, ירושלים</h3><p class="meta">חיפוי לוחות · בניין מגורים</p><button type="button" class="more" data-g="hz">לכל התמונות</button></div>
+        <div class="cmedia"><img src="img/hz1.jpg" alt="הרצל 12, ירושלים, אלומיניום 2 מ״מ · בניין מגורים" loading="lazy" data-g="hz" data-i="0"></div>
+        <div class="cbody"><span class="ctag">מגורים</span><h3>הרצל 12, ירושלים</h3><p class="meta">אלומיניום 2 מ״מ · בניין מגורים</p><button type="button" class="more" data-g="hz">לכל התמונות</button></div>
       </article>
       <article class="pcard rv" id="p-el" data-type="מסחר">
         <div class="cmedia"><img src="img/el2.jpg" alt="אלקטרה, חנה וסע, ראשון לציון, אלומיניום · 4,000 מ״ר · תקרות" loading="lazy" data-g="el" data-i="0"></div>
@@ -711,8 +711,8 @@
         <div class="cbody"><span class="ctag">ציבורי</span><h3>אבני חפץ</h3><p class="meta">HPL / פייבר צמנט · לוחות מחורצים</p><button type="button" class="more" data-g="av">לכל התמונות</button></div>
       </article>
       <article class="pcard rv" id="p-ta" data-type="מגורים">
-        <div class="cmedia"><img src="img/ta2.jpg" alt="בניין מגורים, תל אביב, חיפוי לוחות · מרפסות וחזית" loading="lazy" data-g="ta" data-i="0"></div>
-        <div class="cbody"><span class="ctag">מגורים</span><h3>בניין מגורים, תל אביב</h3><p class="meta">חיפוי לוחות · מרפסות וחזית</p><button type="button" class="more" data-g="ta">לכל התמונות</button></div>
+        <div class="cmedia"><img src="img/ta2.jpg" alt="בניין מגורים, תל אביב, פייבר צמנט ואלומיניום · מרפסות וחזית" loading="lazy" data-g="ta" data-i="0"></div>
+        <div class="cbody"><span class="ctag">מגורים</span><h3>בניין מגורים, תל אביב</h3><p class="meta">פייבר צמנט ואלומיניום · מרפסות וחזית</p><button type="button" class="more" data-g="ta">לכל התמונות</button></div>
       </article>
     </div>
   </section>
@@ -773,7 +773,7 @@
   </section>
 
   <section class="map rv">
-    <div class="mcopy"><p class="eyebrow">איפה בנינו</p><h2>מהשומרון <mark class="hl g">ועד השפלה</mark></h2><p class="muted">האזור הצבוע הוא המגרש הביתי שלנו. לחיצה על עיר קופצת לפרויקט.</p><ul class="cities"><li><a href="#p-ar">ירושלים<b>3</b></a></li><li><a href="#p-el">ראשון לציון<b>2</b></a></li><li><a href="#p-rc">הרצליה<b>2</b></a></li><li><a href="#p-lod">לוד<b>1</b></a></li><li><a href="#p-ta">תל אביב<b>1</b></a></li><li><a href="#p-ta">בת ים<b>1</b></a></li><li><a href="#p-al">אלון מורה<b>1</b></a></li><li><a href="#p-av">אבני חפץ<b>1</b></a></li></ul></div>
+    <div class="mcopy"><p class="eyebrow">איפה בנינו</p><h2>מהשומרון <mark class="hl g">ועד השפלה</mark></h2><p class="muted">האזור הצבוע הוא המגרש הביתי שלנו. לחיצה על עיר קופצת לפרויקט.</p><ul class="cities"><li><a href="#p-ar">ירושלים<b>3</b></a></li><li><a href="#p-el">ראשון לציון<b>2</b></a></li><li><a href="#p-rc">הרצליה<b>2</b></a></li><li><a href="#p-lod">לוד<b>1</b></a></li><li><a href="#p-ta">תל אביב<b>1</b></a></li><li><a href="#p-ta">בת ים<b>1</b></a></li><li><a href="#top">קרני שומרון<b>הבית</b></a></li><li><a href="#p-al">אלון מורה<b>1</b></a></li><li><a href="#p-av">אבני חפץ<b>1</b></a></li></ul></div>
     <svg class="il" viewBox="-40 -10 240 470" role="img" aria-label="מפת הפרויקטים"><polygon points="137.0,14.2 155.0,11.8 150.0,47.2 142.0,70.8 137.0,112.1 135.0,165.2 125.0,224.2 120.0,283.2 100.0,330.4 85.0,401.2 75.0,454.3 70.0,448.4 40.0,354.0 22.0,297.4 5.0,253.7 30.0,212.4 45.0,188.8 58.0,155.8 64.0,145.1 70.0,106.2 79.0,68.4 87.0,47.2 90.0,36.6 110.0,35.4"/><polygon class="area" points="70.0,112.1 95.0,112.1 120.0,129.8 120.0,200.6 90.0,212.4 45.0,188.8 60.0,153.4 66.0,129.8"/><a href="#p-ar" class="pin"><line x1="102.0" y1="191.2" x2="116.5" y2="191.2"/><circle cx="102.0" cy="191.2" r="3.4"/><circle class="ring" cx="102.0" cy="191.2" r="3.4"/><circle class="bd" cx="106.2" cy="187.0" r="3.6"/><text class="bt" x="106.2" y="188.6" text-anchor="middle">3</text><text x="118" y="194" text-anchor="start">ירושלים</text></a><a href="#p-al" class="pin"><line x1="113.0" y1="138.1" x2="124.5" y2="131.2"/><circle cx="113.0" cy="138.1" r="3.4"/><circle class="ring" cx="113.0" cy="138.1" r="3.4"/><text x="126" y="134" text-anchor="start">אלון מורה</text></a><a href="#p-av" class="pin"><line x1="88.0" y1="133.3" x2="96.5" y2="115.2"/><circle cx="88.0" cy="133.3" r="3.4"/><circle class="ring" cx="88.0" cy="133.3" r="3.4"/><text x="98" y="118" text-anchor="start">אבני חפץ</text></a><a href="#p-rc" class="pin"><line x1="64.0" y1="145.1" x2="41.5" y2="125.2"/><circle cx="64.0" cy="145.1" r="3.4"/><circle class="ring" cx="64.0" cy="145.1" r="3.4"/><circle class="bd" cx="68.2" cy="140.9" r="3.6"/><text class="bt" x="68.2" y="142.5" text-anchor="middle">2</text><text x="40" y="128" text-anchor="end">הרצליה</text></a><a href="#p-ta" class="pin"><line x1="58.0" y1="156.9" x2="35.5" y2="143.2"/><circle cx="58.0" cy="156.9" r="3.4"/><circle class="ring" cx="58.0" cy="156.9" r="3.4"/><text x="34" y="146" text-anchor="end">תל אביב</text></a><a href="#p-ta" class="pin"><line x1="55.0" y1="162.8" x2="31.5" y2="161.2"/><circle cx="55.0" cy="162.8" r="3.4"/><circle class="ring" cx="55.0" cy="162.8" r="3.4"/><text x="30" y="164" text-anchor="end">בת ים</text></a><a href="#p-el" class="pin"><line x1="60.0" y1="168.7" x2="35.5" y2="179.2"/><circle cx="60.0" cy="168.7" r="3.4"/><circle class="ring" cx="60.0" cy="168.7" r="3.4"/><circle class="bd" cx="64.2" cy="164.5" r="3.6"/><text class="bt" x="64.2" y="166.1" text-anchor="middle">2</text><text x="34" y="182" text-anchor="end">ראשון לציון</text></a><a href="#p-lod" class="pin"><line x1="69.0" y1="171.1" x2="80.5" y2="187.2"/><circle cx="69.0" cy="171.1" r="3.4"/><circle class="ring" cx="69.0" cy="171.1" r="3.4"/><text x="82" y="190" text-anchor="start">לוד</text></a></svg>
   </section>
 
@@ -806,7 +806,7 @@
       <a class="row tt" href="https://www.tiktok.com/@b.bronze.ltd"><i class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.7 5.7 0 1 0 4.9 5.6V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></i><span>טיקטוק</span><span class="ltr" style="margin-inline-start:auto;font-size:14px;opacity:.75">@b.bronze.ltd</span></a>
       <a class="row fb" href="https://www.facebook.com/profile.php?id=61557251679303"><i class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></i><span>פייסבוק</span><span class="ltr" style="margin-inline-start:auto;font-size:14px;opacity:.75">B-ברונזה</span></a>
     </div>
-    <div class="foot"><img src="img/logo-he.png" alt="ברונזה חיפויים" width="360" height="462"><div class="legal"><span>ברונזה חיפויים בע״מ · השומרון</span><nav aria-label="משפטי"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></nav></div></div>
+    <div class="foot"><img src="img/logo-he.png" alt="ברונזה חיפויים" width="360" height="462"><div class="legal"><span>ברונזה חיפויים בע״מ · ח.פ 516931235 · קרני שומרון</span><nav aria-label="משפטי"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></nav></div></div>
   </section>
 
 </main>
