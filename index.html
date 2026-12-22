@@ -441,14 +441,14 @@
   .legal nav{display:flex;gap:14px}.legal a{color:rgba(255,255,255,.8);text-decoration:underline;font-size:12px}
   .fab{position:fixed;left:16px;bottom:16px;z-index:45;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
   .fab svg{width:30px;height:30px}
-  .a11y{position:fixed;right:16px;bottom:16px;z-index:45}
-  .a11y-btn{width:48px;height:48px;border-radius:50%;border:0;background:var(--teal);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-  .a11y-btn svg{width:26px;height:26px}
-  .a11y-panel{position:absolute;bottom:58px;right:0;width:200px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;box-shadow:0 12px 30px rgba(21,40,43,.2)}
-  .a11y-panel b{font-size:13px;margin-bottom:2px}
-  .a11y-panel button{border:1px solid var(--line);background:var(--sand);border-radius:8px;padding:8px;font:600 13px var(--body);cursor:pointer;text-align:right}
+  .a11y{position:fixed;right:0;bottom:120px;z-index:45}
+  .a11y-btn{width:34px;height:40px;border-radius:8px 0 0 8px;border:0;background:var(--teal);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);opacity:.85}
+  .a11y-btn svg{width:18px;height:18px}
+  .a11y-panel{position:absolute;bottom:0;right:40px;width:150px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:4px;box-shadow:0 12px 30px rgba(21,40,43,.2)}
+  .a11y-panel b{font-size:12px}
+  .a11y-panel button{border:1px solid var(--line);background:var(--sand);border-radius:6px;padding:6px 8px;font:600 12px var(--body);cursor:pointer;text-align:right}
   .a11y-panel button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-  .a11y-panel a{font-size:12px;color:var(--copper);text-align:center}
+  .a11y-panel a{font-size:11px;color:var(--copper);text-align:center}
   html.a-font{font-size:118%}html.a-font body{font-size:19px}
   html.a-contrast body,html.a-contrast .card{background:#fff;color:#000}html.a-contrast .muted,html.a-contrast .meta{color:#222}html.a-contrast .eyebrow{color:#7a3d1f}
   html.a-motion *{animation:none!important;transition:none!important}html.a-motion .rv,html.a-motion .hl,html.a-motion .trio img,html.a-motion .swatch{opacity:1!important;transform:none!important}
@@ -828,7 +828,8 @@
     document.querySelectorAll('[data-zoom]').forEach(function(im){im.style.cursor='zoom-in';im.addEventListener('click',function(){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.querySelector('.cnt').textContent='';lb.classList.add('open');});});
     /* a11y */
     var ab=document.querySelector('.a11y-btn'),ap=document.getElementById('a11y-panel');
-    ab.addEventListener('click',function(){var o=ap.hidden;ap.hidden=!o;ab.setAttribute('aria-expanded',String(o));});
+    ab.addEventListener('click',function(e){e.stopPropagation();var o=ap.hidden;ap.hidden=!o;ab.setAttribute('aria-expanded',String(o));});
+    document.addEventListener('click',function(e){if(!ap.hidden&&!ap.contains(e.target)){ap.hidden=true;ab.setAttribute('aria-expanded','false');}});
     function a11yApply(){['font','contrast','motion','links'].forEach(function(k){var on=localStorage.getItem('a-'+k)==='1';document.documentElement.classList.toggle('a-'+k,on);var bt=ap.querySelector('[data-a="'+k+'"]');if(bt)bt.classList.toggle('on',on);});}
     ap.querySelectorAll('button').forEach(function(bt){bt.addEventListener('click',function(){var k=bt.dataset.a;if(k==='reset'){['font','contrast','motion','links'].forEach(function(x){localStorage.removeItem('a-'+x);});}else{localStorage.setItem('a-'+k,localStorage.getItem('a-'+k)==='1'?'0':'1');}a11yApply();});});
     try{a11yApply();}catch(e){}
