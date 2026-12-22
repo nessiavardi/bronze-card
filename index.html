@@ -472,6 +472,27 @@
     .fab{display:none}
   }
 
+  /* letters as a swipe carousel on phones */
+  .phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -22px 0;padding:0 22px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .phones::-webkit-scrollbar{display:none}
+  .phone{flex:0 0 82%;scroll-snap-align:center}
+  .pframe{width:100%;aspect-ratio:9/16;border-radius:30px;padding:9px}
+  .pframe .screen{border-radius:22px}
+  .pframe .notch{height:16px;width:32%}
+  .pframe .screen img{padding-top:18px}
+  .phone figcaption{margin-top:12px}
+  .phone figcaption b{font-size:24px}
+  .phone figcaption q{font-size:15px;max-width:none}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+  .dots i.on{background:var(--copper)}
+  @media (min-width:900px){
+    .phones{display:grid;grid-template-columns:1fr 1fr;gap:48px;overflow:visible;margin:22px 0 0;padding:0}
+    .phone{flex:none}
+    .pframe{width:min(300px,86%);aspect-ratio:9/18.5;border-radius:40px;padding:12px}
+    .dots{display:none}
+  }
+
   /* ===== motion ===== */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -721,7 +742,7 @@
   <section class="letters rv">
     <p class="eyebrow">מה כתבו לנו אחרי המסירה</p>
     <h2>שני פרויקטים, <mark class="hl t">שני מכתבים</mark></h2>
-    <p class="muted">לא ביקשנו. פשוט הגיעו למייל אחרי שהעבודה נגמרה. כמו שהם, בלי עריכה. לחיצה על המסך מגדילה.</p>
+    <p class="muted">לא ביקשנו. פשוט הגיעו למייל אחרי שהעבודה נגמרה. כמו שהם, בלי עריכה. גוללים הצידה, לחיצה על המסך מגדילה.</p>
     <div class="phones">
       <figure class="phone">
         <div class="pframe"><div class="notch"></div><div class="screen"><img src="img/letter_neustern.jpg" alt="מכתב ההמלצה של נוי שטרן פרויקטים" loading="lazy" data-zoom></div></div>
@@ -732,6 +753,7 @@
         <figcaption><b>הפקולטה לרפואה, אוניברסיטת רייכמן</b><span>חזית חמישית, לוברים · דוח קונסטרוקטור אחרי פיקוח עליון</span><q>אני מבקש לציין לטובה את ההשתדלות והאכפתיות של איתן, את המקצועיות שלו ואת היצירתיות שלו להציע פתרונות.</q><a class="doc" href="docs/recommendation-medical-faculty.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>הדוח המקורי</a></figcaption>
       </figure>
     </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   </section>
 
 
@@ -834,6 +856,9 @@
     function a11yApply(){['font','contrast','motion','links'].forEach(function(k){var on=localStorage.getItem('a-'+k)==='1';document.documentElement.classList.toggle('a-'+k,on);var bt=ap.querySelector('[data-a="'+k+'"]');if(bt)bt.classList.toggle('on',on);});}
     ap.querySelectorAll('button').forEach(function(bt){bt.addEventListener('click',function(){var k=bt.dataset.a;if(k==='reset'){['font','contrast','motion','links'].forEach(function(x){localStorage.removeItem('a-'+x);});}else{localStorage.setItem('a-'+k,localStorage.getItem('a-'+k)==='1'?'0':'1');}a11yApply();});});
     try{a11yApply();}catch(e){}
+
+    var ph=document.querySelector('.phones'),dots=document.querySelectorAll('.dots i');
+    if(ph&&dots.length){ph.addEventListener('scroll',function(){var w=ph.scrollWidth-ph.clientWidth;var i=Math.round(Math.abs(ph.scrollLeft)/w*(dots.length-1));dots.forEach(function(d,k){d.classList.toggle('on',k===i);});},{passive:true});}
     var G={lod:["school", "lod1", "lod3", "s_play", "lod2", "lod4", "lod6", "lod7", "lod5"],rc:["rc1", "rc2", "rc3", "s_panels", "rc5", "rc4", "rc6"],ar:["ar1", "ar2", "ar4", "ar5", "ar3", "ar6", "ar7", "p1", "j4"],mt:["m1", "mt1", "mt2", "mt3", "mt4", "m2"],al:["v1", "l2", "l3", "l4", "v2", "l1", "v3"],hz:["hz1", "hz2", "hz3", "hz4", "hz5"],el:["el1", "el2", "el3", "el4", "el5"],av:["av1", "av2", "av3", "av4", "av5"],ta:["ta1", "ta2", "ta3", "ta4"]};
     var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),cnt=lb.querySelector('.cnt'),cur=null,idx=0;
     function show(){lbi.src='img/'+G[cur][idx]+'.jpg';cnt.textContent=(idx+1)+' / '+G[cur].length;}
