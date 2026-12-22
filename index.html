@@ -410,7 +410,10 @@
   .hero2 h1{font-size:clamp(50px,15vw,76px)}
   .clients{background:var(--paper);padding:16px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
   .clients span{font-size:11px;letter-spacing:.18em;color:var(--ink-faint);font-weight:700}
-  .clients ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-family:var(--serif);font-weight:900;font-size:17px;color:var(--teal)}
+  .clients ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 26px}
+  .clients li{display:flex;align-items:center}
+  .clients img{height:34px;width:auto;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
+  .clients li:hover img{filter:none;opacity:1}
   .projects{padding:36px 22px}
   .filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -22px 16px;padding:0 22px}
   .filters button{flex:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink-soft);border-radius:999px;padding:8px 14px;font:700 13px var(--body);cursor:pointer}
@@ -462,7 +465,7 @@
     .hero2 h1{font-size:120px}
     .numbers,.clients{padding-left:48px;padding-right:48px}
     .numbers{max-width:none;grid-template-columns:repeat(4,1fr)}.numbers>div{max-width:400px;margin:0 auto;width:100%}
-    .clients ul{font-size:20px;gap:8px 40px}
+    .clients ul{gap:14px 56px}.clients img{height:46px}
     .promo,.ba,.process,.projects,.story,.letters,#materials,.map,.team-sec,.contact{max-width:1200px;margin-left:auto;margin-right:auto}
     .projects{padding:56px 48px}
     .pgrid{grid-template-columns:repeat(3,1fr);gap:18px}
@@ -475,8 +478,8 @@
   /* letters as a swipe carousel on phones */
   .phones{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -22px 0;padding:0 22px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .phones::-webkit-scrollbar{display:none}
-  .phone{flex:0 0 82%;scroll-snap-align:center}
-  .pframe{width:100%;aspect-ratio:9/16;border-radius:30px;padding:9px}
+  .phone{flex:0 0 68%;scroll-snap-align:center}
+  .pframe{width:100%;aspect-ratio:9/15;border-radius:26px;padding:8px}
   .pframe .screen{border-radius:22px}
   .pframe .notch{height:16px;width:32%}
   .pframe .screen img{padding-top:18px}
@@ -489,7 +492,7 @@
   @media (min-width:900px){
     .phones{display:grid;grid-template-columns:1fr 1fr;gap:48px;overflow:visible;margin:22px 0 0;padding:0}
     .phone{flex:none}
-    .pframe{width:min(300px,86%);aspect-ratio:9/18.5;border-radius:40px;padding:12px}
+    .pframe{width:min(250px,80%);aspect-ratio:9/17;border-radius:34px;padding:10px}
     .dots{display:none}
   }
 
@@ -629,7 +632,13 @@
     <div><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg></i><span data-count="8">8</span><small>מוצרי חיפוי</small></div><div><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i><span data-count="0">0</span><small>תאונות עבודה</small></div>
   </div>
 
-  <div class="clients" aria-label="לקוחות ושותפים"><span>עובדים עם</span><ul><li>נת״ע</li><li>אלקטרה</li><li>אוניברסיטת רייכמן</li><li>עיריית לוד</li><li>נוי שטרן פרויקטים</li></ul></div>
+    <div class="clients" aria-label="לקוחות ושותפים"><span>עובדים עם</span><ul>
+    <li><img src="img/lg_nta.png" alt="נת״ע, נתיבי תחבורה עירוניים" loading="lazy"></li>
+    <li><img src="img/lg_electra.png" alt="אלקטרה" loading="lazy"></li>
+    <li><img src="img/lg_reichman.png" alt="אוניברסיטת רייכמן" loading="lazy"></li>
+    <li><img src="img/lg_lod.png" alt="עיריית לוד" loading="lazy"></li>
+    <li><img src="img/lg_neustern.png" alt="נוי שטרן פרויקטים" loading="lazy"></li>
+  </ul></div>
 
   <section class="promo rv">
     <div class="pcopy"><button type="button" class="eyebrow playpill" id="promo-pill"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>להיכרות, לחצו כאן</button><h2>הכירו את <mark class="hl c">ברונזה</mark></h2><p>שלושה אחים, מפעל, מנוף וחזית. שתי דקות וחצי על איך אנחנו עובדים.</p></div>
