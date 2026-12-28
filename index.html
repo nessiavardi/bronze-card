@@ -186,7 +186,8 @@
   .hero2 .actions{max-width:420px}
   .hero2 .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
   .hero2 .btn.ghost:hover{background:rgba(255,255,255,.12)}
-  .hero2 .tag,.hero2 h1,.hero2 .promise,.hero2 .actions{opacity:0;transform:translateY(16px);animation:rise .8s ease forwards}
+  .hero2 .tag,.hero2 h1,.hero2 .promise,.hero2 .actions,.hero2 .sub{animation:rise2 .8s ease both}
+  @keyframes rise2{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   .hero2 .tag{animation-delay:.6s}.hero2 h1{animation-delay:.75s}.hero2 .promise{animation-delay:.9s}.hero2 .actions{animation-delay:1.05s}
   .hero2 .hint{position:absolute;left:50%;bottom:14px;width:22px;height:36px;border:2px solid rgba(255,255,255,.5);border-radius:12px;transform:translateX(-50%)}
   .hero2 .hint span{position:absolute;left:50%;top:6px;width:3px;height:8px;background:#fff;border-radius:2px;transform:translateX(-50%);animation:drop 1.6s infinite}
@@ -407,7 +408,7 @@
   .nwa{display:inline-flex;align-items:center;gap:7px;background:#25D366;color:#fff;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
   .nwa svg{width:18px;height:18px}
   .hero2{padding-top:80px}
-  .hero2 .sub{font-size:17px;color:rgba(255,255,255,.85);margin:0 0 10px;max-width:34ch;opacity:0;animation:rise .8s .85s ease forwards}
+  .hero2 .sub{font-size:17px;color:rgba(255,255,255,.85);margin:0 0 10px;max-width:34ch;animation-delay:.85s}
   .hero2 h1{font-size:clamp(50px,15vw,76px)}
   .clients{background:var(--paper);padding:18px 0 14px;display:flex;flex-direction:column;align-items:center;gap:10px;border-bottom:1px solid var(--line);overflow:hidden}
   .clients span{font-size:11px;letter-spacing:.18em;color:var(--ink-faint);font-weight:700}
